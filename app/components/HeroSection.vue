@@ -81,21 +81,21 @@ onMounted(async () => {
 
         <!-- Quick Stats Bar -->
         <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div class="glass-panel rounded-2xl p-4 text-center" data-aos="zoom-in" data-aos-delay="100">
-            <p class="text-2xl font-black gold-gradient-text sm:text-3xl">+120</p>
-            <p class="mt-1 text-xs font-semibold text-slate-300">{{ t('hero.stats.vehicles') }}</p>
+          <div class="rounded-2xl border border-gold-500/25 bg-navy-900/80 p-4 text-center backdrop-blur-xl" data-aos="zoom-in" data-aos-delay="100">
+            <p class="text-2xl font-black text-gold-400 sm:text-3xl">+120</p>
+            <p class="mt-1 text-xs font-semibold text-slate-200">{{ t('hero.stats.vehicles') }}</p>
           </div>
-          <div class="glass-panel rounded-2xl p-4 text-center" data-aos="zoom-in" data-aos-delay="200">
+          <div class="rounded-2xl border border-sapphire-400/25 bg-navy-900/80 p-4 text-center backdrop-blur-xl" data-aos="zoom-in" data-aos-delay="200">
             <p class="text-2xl font-black text-sapphire-400 sm:text-3xl">27</p>
-            <p class="mt-1 text-xs font-semibold text-slate-300">{{ t('hero.stats.governorates') }}</p>
+            <p class="mt-1 text-xs font-semibold text-slate-200">{{ t('hero.stats.governorates') }}</p>
           </div>
-          <div class="glass-panel rounded-2xl p-4 text-center" data-aos="zoom-in" data-aos-delay="300">
-            <p class="text-2xl font-black gold-gradient-text sm:text-3xl">24/7</p>
-            <p class="mt-1 text-xs font-semibold text-slate-300">{{ t('hero.stats.support') }}</p>
+          <div class="rounded-2xl border border-gold-500/25 bg-navy-900/80 p-4 text-center backdrop-blur-xl" data-aos="zoom-in" data-aos-delay="300">
+            <p class="text-2xl font-black text-gold-400 sm:text-3xl">24/7</p>
+            <p class="mt-1 text-xs font-semibold text-slate-200">{{ t('hero.stats.support') }}</p>
           </div>
-          <div class="glass-panel rounded-2xl p-4 text-center" data-aos="zoom-in" data-aos-delay="400">
+          <div class="rounded-2xl border border-emerald-400/25 bg-navy-900/80 p-4 text-center backdrop-blur-xl" data-aos="zoom-in" data-aos-delay="400">
             <p class="text-2xl font-black text-emerald-400 sm:text-3xl">100%</p>
-            <p class="mt-1 text-xs font-semibold text-slate-300">{{ t('hero.stats.safety') }}</p>
+            <p class="mt-1 text-xs font-semibold text-slate-200">{{ t('hero.stats.safety') }}</p>
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@ onMounted(async () => {
       <div class="perspective-1500 lg:col-span-5" data-aos="fade-left" data-aos-duration="1000">
         <div class="relative mx-auto max-w-md preserve-3d">
           <!-- Main 3D Card -->
-          <div class="glass-card-3d animate-float-slow relative overflow-hidden rounded-3xl p-6">
+          <div class="animate-float-slow relative overflow-hidden rounded-3xl border border-gold-500/25 bg-gradient-to-br from-navy-800/90 to-navy-950/95 p-6 shadow-2xl backdrop-blur-xl">
             <div class="absolute -top-24 -end-24 h-48 w-48 rounded-full bg-gold-500/20 blur-3xl" />
             <div class="absolute -bottom-24 -start-24 h-48 w-48 rounded-full bg-sapphire-500/25 blur-3xl" />
 

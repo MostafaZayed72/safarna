@@ -111,19 +111,19 @@ const resetForm = () => {
       <div class="glass-card-3d mt-12 rounded-3xl p-6 sm:p-10" data-aos="zoom-in-up">
         <!-- Success Ticket View -->
         <div v-if="bookingSuccess" class="py-10 text-center">
-          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shadow-[0_0_40px_rgba(16,185,129,0.35)]">
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-500 shadow-[0_0_40px_rgba(16,185,129,0.35)] dark:text-emerald-400">
             <CheckCircle2 class="h-11 w-11" />
           </div>
-          <h3 class="mt-6 text-2xl font-black text-white sm:text-3xl">
+          <h3 class="mt-6 text-2xl font-black text-navy-900 dark:text-white sm:text-3xl">
             {{ t('booking.successTitle') }}
           </h3>
-          <p class="mt-3 text-slate-300">
+          <p class="mt-3 text-slate-600 dark:text-slate-300">
             {{ t('booking.successDesc') }}
           </p>
-          <div class="mx-auto mt-4 inline-block rounded-2xl border border-gold-400/50 bg-navy-900 px-8 py-3 text-2xl font-black tracking-widest gold-gradient-text">
+          <div class="mx-auto mt-4 inline-block rounded-2xl border border-gold-500/50 bg-amber-50 px-8 py-3 text-2xl font-black tracking-widest gold-gradient-text dark:border-gold-400/50 dark:bg-navy-900">
             {{ bookingSuccess.id }}
           </div>
-          <p class="mt-4 text-sm text-slate-400">
+          <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">
             {{ t('booking.successNote') }}
           </p>
 

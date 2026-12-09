@@ -138,21 +138,21 @@ onUnmounted(() => {
     >
       <div
         v-if="mobileOpen"
-        class="mx-4 mt-3 rounded-2xl border border-gold-500/20 bg-navy-900/95 p-5 shadow-2xl backdrop-blur-2xl lg:hidden"
+        class="mx-4 mt-3 rounded-2xl border border-gold-500/25 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:bg-navy-900/95 lg:hidden"
       >
         <div class="flex flex-col gap-3">
           <a
             v-for="link in navLinks"
             :key="link.href"
             :href="link.href"
-            class="rounded-xl px-3 py-2.5 text-base font-bold text-slate-100 hover:bg-navy-800 hover:text-gold-400"
+            class="rounded-xl px-3 py-2.5 text-base font-bold text-navy-900 hover:bg-slate-100 hover:text-gold-600 dark:text-slate-100 dark:hover:bg-navy-800 dark:hover:text-gold-400"
             @click="mobileOpen = false"
           >
             {{ link.label }}
           </a>
           <NuxtLink
             to="/admin"
-            class="flex items-center gap-2 rounded-xl border border-slate-700/70 px-3 py-2.5 text-sm font-semibold text-slate-300"
+            class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-navy-800 dark:border-slate-700/70 dark:text-slate-300"
             @click="mobileOpen = false"
           >
             <ShieldCheck class="h-4 w-4 text-sapphire-400" />
