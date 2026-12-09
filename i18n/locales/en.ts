@@ -1,4 +1,4 @@
-﻿export default {
+export default {
   "brand": {
     "name": "Safarna",
     "fullName": "Safarna Transportation",
