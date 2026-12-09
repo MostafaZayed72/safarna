@@ -48,20 +48,20 @@ const handleSelect = (id: VehicleId) => {
 </script>
 
 <template>
-  <section id="fleet" class="relative overflow-hidden bg-navy-900/50 py-24">
+  <section id="fleet" class="relative overflow-hidden bg-slate-100/80 py-24 dark:bg-navy-900/50">
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.06),transparent_65%)]" />
 
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <!-- Header -->
       <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
-        <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/35 bg-navy-800/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-gold-300">
+        <span class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-gold-600 shadow-sm dark:border-gold-400/35 dark:bg-navy-800/80 dark:text-gold-300">
           <Sparkles class="h-3.5 w-3.5" />
           {{ t('fleet.sectionBadge') }}
         </span>
-        <h2 class="mt-4 text-3xl font-black text-white sm:text-4xl lg:text-5xl">
+        <h2 class="mt-4 text-3xl font-black text-navy-900 dark:text-white sm:text-4xl lg:text-5xl">
           {{ t('fleet.sectionTitle') }}
         </h2>
-        <p class="mt-4 text-base text-slate-300 sm:text-lg">
+        <p class="mt-4 text-base text-slate-600 dark:text-slate-300 sm:text-lg">
           {{ t('fleet.sectionSubtitle') }}
         </p>
       </div>
@@ -108,7 +108,7 @@ const handleSelect = (id: VehicleId) => {
                 <h3 class="text-2xl font-black gold-gradient-text">
                   {{ t(`fleet.vehicles.${v.id}.name`) }}
                 </h3>
-                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {{ t(`fleet.vehicles.${v.id}.desc`) }}
                 </p>
 
@@ -117,9 +117,9 @@ const handleSelect = (id: VehicleId) => {
                   <li
                     v-for="(feat, i) in getFeatures(v.id)"
                     :key="i"
-                    class="flex items-center gap-2 text-xs font-semibold text-slate-200"
+                    class="flex items-center gap-2 text-xs font-semibold text-navy-800 dark:text-slate-200"
                   >
-                    <CheckCircle2 class="h-4 w-4 shrink-0 text-gold-400" />
+                    <CheckCircle2 class="h-4 w-4 shrink-0 text-gold-500 dark:text-gold-400" />
                     <span>{{ feat }}</span>
                   </li>
                 </ul>

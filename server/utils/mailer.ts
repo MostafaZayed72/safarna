@@ -28,8 +28,8 @@ export interface SiteSettings {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   receiverEmail: '',
-  contactPhone: '01000000000',
-  contactWhatsApp: '201000000000',
+  contactPhone: '01212403884',
+  contactWhatsApp: '201212403884',
   facebookUrl: 'https://www.facebook.com/Safarnatransport/',
   heroVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-highway-traffic-at-night-from-above-42404-large.mp4'
 }

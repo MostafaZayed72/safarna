@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const { locale } = useI18n()
+const { initTheme } = useTheme()
+
+onMounted(() => {
+  initTheme()
+})
 
 useHead({
   htmlAttrs: {
@@ -10,7 +15,7 @@ useHead({
 </script>
 
 <template>
-  <div class="min-h-screen bg-navy-950 text-slate-100 antialiased selection:bg-gold-500/30 selection:text-gold-200">
+  <div class="min-h-screen bg-slate-50 text-navy-900 transition-colors duration-300 antialiased selection:bg-gold-500/30 dark:bg-navy-950 dark:text-slate-100">
     <NuxtPage />
   </div>
 </template>

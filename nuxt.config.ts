@@ -45,8 +45,8 @@ export default defineNuxtConfig({
     bookingReceiverEmail: process.env.BOOKING_RECEIVER_EMAIL || '',
     public: {
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'سفرنا للنقل السياحي',
-      contactPhone: process.env.NUXT_PUBLIC_CONTACT_PHONE || '01000000000',
-      contactWhatsApp: process.env.NUXT_PUBLIC_CONTACT_WHATSAPP || '201000000000',
+      contactPhone: process.env.NUXT_PUBLIC_CONTACT_PHONE || '01212403884',
+      contactWhatsApp: process.env.NUXT_PUBLIC_CONTACT_WHATSAPP || '201212403884',
       facebookUrl: process.env.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/Safarnatransport/'
     }
   },

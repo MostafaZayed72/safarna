@@ -37,7 +37,7 @@ onUnmounted(() => {
     :class="[
       'fixed inset-x-0 top-0 z-40 transition-all duration-500',
       isScrolled
-        ? 'bg-navy-950/85 py-3 shadow-[0_10px_40px_rgba(0,0,0,0.6)] backdrop-blur-2xl border-b border-gold-500/20'
+        ? 'bg-white/90 py-3 shadow-[0_10px_40px_rgba(15,23,42,0.1)] backdrop-blur-2xl border-b border-gold-500/25 dark:bg-navy-950/85 dark:shadow-[0_10px_40px_rgba(0,0,0,0.6)]'
         : 'bg-gradient-to-b from-navy-950/90 to-transparent py-5'
     ]"
   >
@@ -55,7 +55,7 @@ onUnmounted(() => {
           <p class="text-lg font-extrabold tracking-wide gold-gradient-text sm:text-xl">
             {{ t('brand.fullName') }}
           </p>
-          <p class="text-[11px] font-medium text-slate-300/80">
+          <p :class="['text-[11px] font-medium', isScrolled ? 'text-slate-600 dark:text-slate-300/80' : 'text-slate-300/80']">
             {{ t('brand.tagline') }}
           </p>
         </div>
@@ -67,17 +67,22 @@ onUnmounted(() => {
           v-for="link in navLinks"
           :key="link.href"
           :href="link.href"
-          class="text-sm font-semibold text-slate-200 transition-colors hover:text-gold-400"
+          :class="[
+            'text-sm font-semibold transition-colors hover:text-gold-500 dark:hover:text-gold-400',
+            isScrolled ? 'text-navy-900 dark:text-slate-200' : 'text-slate-200'
+          ]"
         >
           {{ link.label }}
         </a>
       </nav>
 
       <!-- Actions -->
-      <div class="hidden items-center gap-3 lg:flex">
+      <div class="hidden items-center gap-2.5 lg:flex">
+        <ThemeToggle />
+
         <button
           type="button"
-          class="flex items-center gap-2 rounded-xl border border-gold-500/30 bg-navy-800/70 px-3.5 py-2 text-xs font-bold text-gold-300 transition hover:border-gold-400 hover:bg-navy-700"
+          class="flex items-center gap-2 rounded-xl border border-gold-500/30 bg-white/80 px-3.5 py-2 text-xs font-bold text-navy-900 transition hover:border-gold-400 hover:bg-white dark:bg-navy-800/70 dark:text-gold-300 dark:hover:bg-navy-700"
           @click="toggleLocale"
         >
           <Globe class="h-4 w-4" />
@@ -86,7 +91,7 @@ onUnmounted(() => {
 
         <NuxtLink
           to="/admin"
-          class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-navy-900/70 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-sapphire-400 hover:text-white"
+          class="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2 text-xs font-semibold text-navy-800 transition hover:border-sapphire-400 dark:border-slate-700/80 dark:bg-navy-900/70 dark:text-slate-300 dark:hover:text-white"
         >
           <ShieldCheck class="h-4 w-4 text-sapphire-400" />
           <span>{{ t('nav.admin') }}</span>
@@ -102,9 +107,10 @@ onUnmounted(() => {
 
       <!-- Mobile Controls -->
       <div class="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
         <button
           type="button"
-          class="rounded-lg border border-gold-500/30 bg-navy-800/80 px-2.5 py-2 text-xs font-bold text-gold-300"
+          class="rounded-lg border border-gold-500/30 bg-white/80 px-2.5 py-2 text-xs font-bold text-navy-900 dark:bg-navy-800/80 dark:text-gold-300"
           @click="toggleLocale"
         >
           {{ locale === 'ar' ? 'EN' : 'ع' }}
