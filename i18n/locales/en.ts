@@ -35,7 +35,7 @@
   "fleet": {
     "sectionBadge": "SAFARNA FLEET",
     "sectionTitle": "Choose Your Ideal Vehicle",
-    "sectionSubtitle": "Four modern categories equipped for daily employee & corporate shuttles, as well as tourist, family, and group trips nationwide.",,
+    "sectionSubtitle": "Four modern categories equipped for daily employee & corporate shuttles, as well as tourist, family, and group trips nationwide.",
     "passengers": "Passengers",
     "selectBtn": "Book This Vehicle",
     "vehicles": {
