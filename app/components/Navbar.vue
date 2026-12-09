@@ -43,21 +43,13 @@ onUnmounted(() => {
   >
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <!-- Brand Logo -->
-      <a href="#hero" class="group flex items-center gap-3">
-        <div class="relative h-12 w-12 overflow-hidden rounded-xl border border-gold-400/50 bg-navy-900 shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-transform duration-300 group-hover:scale-105">
+      <a href="#hero" class="group flex items-center">
+        <div class="relative h-14 w-14 overflow-hidden rounded-xl border border-gold-400/50 bg-navy-900 shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-transform duration-300 group-hover:scale-105">
           <img
             src="/images/safarna-logo.jpg"
             alt="Safarna Logo"
             class="h-full w-full object-cover"
           />
-        </div>
-        <div>
-          <p class="text-lg font-extrabold tracking-wide gold-gradient-text sm:text-xl">
-            {{ t('brand.fullName') }}
-          </p>
-          <p :class="['text-[11px] font-medium', isScrolled ? 'text-slate-600 dark:text-slate-300/80' : 'text-slate-300/80']">
-            {{ t('brand.tagline') }}
-          </p>
         </div>
       </a>
 

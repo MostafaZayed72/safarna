@@ -12,9 +12,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        arabic: ['Cairo', 'sans-serif'],
-        english: ['"Plus Jakarta Sans"', 'sans-serif'],
-        sans: ['Cairo', '"Plus Jakarta Sans"', 'sans-serif']
+        arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        english: ['Outfit', 'sans-serif'],
+        sans: ['"IBM Plex Sans Arabic"', 'Outfit', 'sans-serif']
       },
       colors: {
         navy: {

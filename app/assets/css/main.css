@@ -16,11 +16,11 @@
   }
 
   html[lang="ar"] body {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
   }
 
   html[lang="en"] body {
-    font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    font-family: 'Outfit', 'IBM Plex Sans Arabic', sans-serif;
   }
 
   ::-webkit-scrollbar {

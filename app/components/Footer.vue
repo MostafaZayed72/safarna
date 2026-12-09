@@ -24,17 +24,13 @@ onMounted(async () => {
       <div class="grid gap-10 md:grid-cols-12">
         <!-- Brand -->
         <div class="md:col-span-5">
-          <div class="flex items-center gap-3">
+          <a href="#hero" class="inline-block">
             <img
               src="/images/safarna-logo.jpg"
               alt="Safarna Logo"
-              class="h-14 w-14 rounded-2xl border border-gold-400/50 object-cover"
+              class="h-16 w-16 rounded-2xl border border-gold-400/50 object-cover shadow-md"
             />
-            <div>
-              <h3 class="text-xl font-black gold-gradient-text">{{ t('brand.fullName') }}</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400">{{ t('brand.tagline') }}</p>
-            </div>
-          </div>
+          </a>
           <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             {{ t('footer.about') }}
           </p>
