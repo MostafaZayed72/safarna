@@ -35,8 +35,8 @@ onMounted(async () => {
 
     <!-- Cinematic Multi-Layer Gradient Overlays -->
     <div class="absolute inset-0 bg-gradient-to-b from-navy-950/90 via-navy-900/70 to-navy-950" />
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.18),transparent_55%)]" />
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(29,99,237,0.22),transparent_55%)]" />
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(220,38,38,0.22),transparent_55%)]" />
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(239,68,68,0.14),transparent_55%)]" />
 
     <!-- Interactive 3D Particle & Route Canvas -->
     <Hero3DCanvas />
@@ -108,14 +108,14 @@ onMounted(async () => {
             <div class="absolute -top-24 -end-24 h-48 w-48 rounded-full bg-gold-500/20 blur-3xl" />
             <div class="absolute -bottom-24 -start-24 h-48 w-48 rounded-full bg-sapphire-500/25 blur-3xl" />
 
-            <div class="relative overflow-hidden rounded-2xl border border-gold-400/30 bg-navy-950/90 p-4">
+            <div class="relative overflow-hidden rounded-2xl border border-gold-500/30 bg-white p-6 text-center shadow-[0_0_40px_rgba(220,38,38,0.22)]">
               <img
-                src="/images/safarna-logo.jpg"
+                src="/images/safarna-logo.png"
                 alt="Safarna Transportation"
-                class="mx-auto h-52 w-52 rounded-2xl object-cover shadow-[0_0_45px_rgba(212,175,55,0.35)]"
+                class="mx-auto h-40 w-auto object-contain"
               />
               <div class="mt-4 text-center">
-                <span class="inline-block rounded-full bg-gold-500/15 px-3 py-1 text-xs font-bold text-gold-300">
+                <span class="inline-block rounded-full bg-gold-500/10 px-4 py-1.5 text-xs font-extrabold text-gold-600">
                   {{ t('brand.badge') }}
                 </span>
               </div>

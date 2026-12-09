@@ -5,7 +5,7 @@ const { t } = useI18n()
 const config = useRuntimeConfig()
 
 const phone = ref(config.public.contactPhone || '01212403884')
-const facebookUrl = ref(config.public.facebookUrl || 'https://www.facebook.com/Safarnatransport/')
+const facebookUrl = ref(config.public.facebookUrl || 'https://www.facebook.com/share/1Hr1VmMPCA/')
 
 onMounted(async () => {
   try {
@@ -24,11 +24,11 @@ onMounted(async () => {
       <div class="grid gap-10 md:grid-cols-12">
         <!-- Brand -->
         <div class="md:col-span-5">
-          <a href="#hero" class="inline-block">
+          <a href="#hero" class="inline-block rounded-2xl border border-gold-500/25 bg-white px-4 py-2.5 shadow-md">
             <img
-              src="/images/safarna-logo.jpg"
+              src="/images/safarna-logo.png"
               alt="Safarna Logo"
-              class="h-16 w-16 rounded-2xl border border-gold-400/50 object-cover shadow-md"
+              class="h-14 w-auto object-contain"
             />
           </a>
           <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-400">

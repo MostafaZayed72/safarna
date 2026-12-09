@@ -30,7 +30,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   receiverEmail: '',
   contactPhone: '01212403884',
   contactWhatsApp: '201212403884',
-  facebookUrl: 'https://www.facebook.com/Safarnatransport/',
+  facebookUrl: 'https://www.facebook.com/share/1Hr1VmMPCA/',
   heroVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-highway-traffic-at-night-from-above-42404-large.mp4'
 }
 
@@ -77,13 +77,13 @@ export async function sendBookingEmail(booking: BookingRecord): Promise<{ sent: 
   const tripLabel = booking.tripType === 'roundTrip' ? 'ذهاب وعودة (Round Trip)' : 'ذهاب فقط (One Way)'
 
   const html = `
-    <div dir="rtl" style="font-family: 'Cairo', Arial, sans-serif; background:#070E1F; color:#F8FAFC; padding:32px; border-radius:16px; max-width:640px; margin:auto; border:1px solid #D4AF37;">
-      <div style="text-align:center; border-bottom:1px solid rgba(212,175,55,0.3); padding-bottom:20px; margin-bottom:24px;">
-        <h1 style="color:#F5C451; margin:0; font-size:24px;">سفرنا للنقل السياحي | Safarna Transportation</h1>
-        <p style="color:#94A3B8; margin:8px 0 0;">طلب حجز رحلة جديد — رقم مرجعي: <strong style="color:#38BDF8;">${booking.id}</strong></p>
+    <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; background:#09090B; color:#F8FAFC; padding:32px; border-radius:16px; max-width:640px; margin:auto; border:1px solid #DC2626;">
+      <div style="text-align:center; border-bottom:1px solid rgba(220,38,38,0.3); padding-bottom:20px; margin-bottom:24px;">
+        <h1 style="color:#EF4444; margin:0; font-size:24px;">سفرنا للنقل السياحي | Safarna Transportation</h1>
+        <p style="color:#94A3B8; margin:8px 0 0;">طلب حجز رحلة جديد — رقم مرجعي: <strong style="color:#FCA5A5;">${booking.id}</strong></p>
       </div>
       <table style="width:100%; border-collapse:collapse; font-size:15px;">
-        <tr><td style="padding:10px; color:#94A3B8; width:40%;">نوع المركبة:</td><td style="padding:10px; font-weight:bold; color:#F5C451;">${vLabel.ar} (${vLabel.en})</td></tr>
+        <tr><td style="padding:10px; color:#94A3B8; width:40%;">نوع المركبة:</td><td style="padding:10px; font-weight:bold; color:#EF4444;">${vLabel.ar} (${vLabel.en})</td></tr>
         <tr><td style="padding:10px; color:#94A3B8;">محافظة الانطلاق:</td><td style="padding:10px; font-weight:bold;">${booking.fromGov}</td></tr>
         <tr><td style="padding:10px; color:#94A3B8;">محافظة الوصول:</td><td style="padding:10px; font-weight:bold;">${booking.toGov}</td></tr>
         <tr><td style="padding:10px; color:#94A3B8;">التاريخ والميعاد:</td><td style="padding:10px; font-weight:bold;">${booking.date} — ${booking.time}</td></tr>

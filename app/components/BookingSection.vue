@@ -270,7 +270,7 @@ const resetForm = () => {
                     type="button"
                     :class="[
                       'rounded-lg py-2.5 text-xs font-extrabold transition',
-                      form.tripType === 'oneWay' ? 'bg-gold-500 text-navy-950' : 'text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white'
+                      form.tripType === 'oneWay' ? 'bg-gold-500 text-white' : 'text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white'
                     ]"
                     @click="form.tripType = 'oneWay'"
                   >
@@ -280,7 +280,7 @@ const resetForm = () => {
                     type="button"
                     :class="[
                       'rounded-lg py-2.5 text-xs font-extrabold transition',
-                      form.tripType === 'roundTrip' ? 'bg-gold-500 text-navy-950' : 'text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white'
+                      form.tripType === 'roundTrip' ? 'bg-gold-500 text-white' : 'text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white'
                     ]"
                     @click="form.tripType = 'roundTrip'"
                   >

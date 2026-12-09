@@ -210,11 +210,13 @@ const sendTest = async () => {
     <div v-if="!isAuthenticated" class="flex min-h-screen items-center justify-center px-4">
       <div class="glass-card-3d w-full max-w-md rounded-3xl p-8">
         <div class="text-center">
-          <img
-            src="/images/safarna-logo.jpg"
-            alt="Safarna"
-            class="mx-auto h-20 w-20 rounded-2xl border border-gold-400/50 object-cover shadow-lg"
-          />
+          <div class="mx-auto inline-block rounded-2xl border border-gold-500/30 bg-white px-4 py-2.5 shadow-lg">
+            <img
+              src="/images/safarna-logo.png"
+              alt="Safarna"
+              class="h-16 w-auto object-contain"
+            />
+          </div>
           <h1 class="mt-4 text-2xl font-black gold-gradient-text">
             {{ t('admin.loginTitle') }}
           </h1>
@@ -270,7 +272,9 @@ const sendTest = async () => {
       <!-- Top Bar -->
       <div class="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-4">
         <div class="flex items-center gap-3">
-          <img src="/images/safarna-logo.jpg" alt="Safarna" class="h-11 w-11 rounded-xl border border-gold-400/50 object-cover" />
+          <div class="rounded-xl border border-gold-500/30 bg-white px-2.5 py-1">
+            <img src="/images/safarna-logo.png" alt="Safarna" class="h-9 w-auto object-contain" />
+          </div>
           <div>
             <h1 class="text-lg font-black gold-gradient-text">{{ t('admin.dashboard') }}</h1>
             <p class="text-xs text-slate-400">{{ t('brand.fullName') }}</p>

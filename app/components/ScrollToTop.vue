@@ -49,7 +49,7 @@ onUnmounted(() => {
           cy="24"
           r="21"
           fill="none"
-          stroke="rgba(212,175,55,0.2)"
+          stroke="rgba(220,38,38,0.22)"
           stroke-width="2.5"
         />
         <circle
@@ -57,7 +57,7 @@ onUnmounted(() => {
           cy="24"
           r="21"
           fill="none"
-          stroke="#F5C451"
+          stroke="#EF4444"
           stroke-width="2.5"
           stroke-linecap="round"
           :stroke-dasharray="131.95"

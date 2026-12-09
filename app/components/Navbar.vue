@@ -44,11 +44,11 @@ onUnmounted(() => {
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <!-- Brand Logo -->
       <a href="#hero" class="group flex items-center">
-        <div class="relative h-14 w-14 overflow-hidden rounded-xl border border-gold-400/50 bg-navy-900 shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-transform duration-300 group-hover:scale-105">
+        <div class="relative overflow-hidden rounded-xl border border-gold-500/25 bg-white px-2.5 py-1.5 shadow-md transition-transform duration-300 group-hover:scale-105">
           <img
-            src="/images/safarna-logo.jpg"
+            src="/images/safarna-logo.png"
             alt="Safarna Logo"
-            class="h-full w-full object-cover"
+            class="h-10 w-auto object-contain sm:h-11"
           />
         </div>
       </a>

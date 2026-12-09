@@ -89,7 +89,7 @@ onMounted(() => {
           ctx.beginPath()
           ctx.moveTo(a.sx, a.sy)
           ctx.lineTo(b.sx, b.sy)
-          ctx.strokeStyle = a.gold ? `rgba(245, 196, 81, ${alpha})` : `rgba(56, 189, 248, ${alpha})`
+          ctx.strokeStyle = a.gold ? `rgba(239, 68, 68, ${alpha})` : `rgba(228, 228, 231, ${alpha * 0.8})`
           ctx.lineWidth = 1
           ctx.stroke()
         }
@@ -102,8 +102,8 @@ onMounted(() => {
       ctx.beginPath()
       ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2)
       ctx.fillStyle = p.gold
-        ? `rgba(245, 196, 81, ${0.75 * p.scale})`
-        : `rgba(56, 189, 248, ${0.7 * p.scale})`
+        ? `rgba(239, 68, 68, ${0.8 * p.scale})`
+        : `rgba(244, 244, 245, ${0.65 * p.scale})`
       ctx.fill()
     }
 

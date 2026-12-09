@@ -47,7 +47,7 @@ export default defineNuxtConfig({
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'سفرنا للنقل السياحي',
       contactPhone: process.env.NUXT_PUBLIC_CONTACT_PHONE || '01212403884',
       contactWhatsApp: process.env.NUXT_PUBLIC_CONTACT_WHATSAPP || '201212403884',
-      facebookUrl: process.env.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/Safarnatransport/'
+      facebookUrl: process.env.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/share/1Hr1VmMPCA/'
     }
   },
   app: {
@@ -57,7 +57,7 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
         { name: 'description', content: 'شركة سفرنا للنقل السياحي - رحلات VIP، ملاكي لاموزين، هاي إيس، كوستر، وأتوبيسات 50 راكب لجميع محافظات مصر' },
-        { name: 'theme-color', content: '#070E1F' }
+        { name: 'theme-color', content: '#09090B' }
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
