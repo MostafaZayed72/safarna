@@ -25,7 +25,7 @@ onMounted(async () => {
     <!-- Professional Video Background -->
     <video
       :src="videoUrl"
-      poster="/images/fleet/coach50.jpg"
+      poster="/images/fleet/limousine.jpg"
       autoplay
       muted
       loop
