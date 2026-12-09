@@ -1,0 +1,92 @@
+<script setup lang="ts">
+import { Facebook, Mail, Phone } from 'lucide-vue-next'
+
+const { t } = useI18n()
+const config = useRuntimeConfig()
+
+const phone = ref(config.public.contactPhone || '01000000000')
+const facebookUrl = ref(config.public.facebookUrl || 'https://www.facebook.com/Safarnatransport/')
+
+onMounted(async () => {
+  try {
+    const res = await $fetch<{ settings?: { contactPhone?: string; facebookUrl?: string } }>('/api/settings')
+    if (res?.settings?.contactPhone) phone.value = res.settings.contactPhone
+    if (res?.settings?.facebookUrl) facebookUrl.value = res.settings.facebookUrl
+  } catch {
+    // Fallback
+  }
+})
+</script>
+
+<template>
+  <footer class="border-t border-gold-500/20 bg-navy-950 pt-16 pb-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-12">
+        <!-- Brand -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3">
+            <img
+              src="/images/safarna-logo.jpg"
+              alt="Safarna Logo"
+              class="h-14 w-14 rounded-2xl border border-gold-400/50 object-cover"
+            />
+            <div>
+              <h3 class="text-xl font-black gold-gradient-text">{{ t('brand.fullName') }}</h3>
+              <p class="text-xs text-slate-400">{{ t('brand.tagline') }}</p>
+            </div>
+          </div>
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+            {{ t('footer.about') }}
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-sm font-extrabold text-white">{{ t('footer.quickLinks') }}</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+            <li><a href="#hero" class="hover:text-gold-400">{{ t('nav.home') }}</a></li>
+            <li><a href="#fleet" class="hover:text-gold-400">{{ t('nav.fleet') }}</a></li>
+            <li><a href="#services" class="hover:text-gold-400">{{ t('nav.services') }}</a></li>
+            <li><a href="#booking" class="hover:text-gold-400">{{ t('nav.book') }}</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="md:col-span-4">
+          <h4 class="text-sm font-extrabold text-white">{{ t('footer.contactUs') }}</h4>
+          <div class="mt-4 space-y-3 text-sm text-slate-300">
+            <a
+              :href="`tel:${phone}`"
+              class="flex items-center gap-2.5 hover:text-gold-400"
+            >
+              <Phone class="h-4 w-4 text-gold-400" />
+              <span dir="ltr">{{ phone }}</span>
+            </a>
+
+            <a
+              :href="facebookUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-sapphire-500/35 bg-sapphire-500/10 px-4 py-2.5 text-xs font-bold text-sapphire-400 transition hover:bg-sapphire-500/20"
+            >
+              <Facebook class="h-4 w-4" />
+              <span>{{ t('footer.followFacebook') }}</span>
+            </a>
+
+            <a
+              href="#booking"
+              class="flex items-center gap-2.5 text-slate-400 hover:text-gold-400"
+            >
+              <Mail class="h-4 w-4 text-gold-400" />
+              <span>{{ t('booking.submitBtn') }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-slate-800/80 pt-6 text-center text-xs text-slate-500">
+        © {{ new Date().getFullYear() }} {{ t('footer.rights') }}
+      </div>
+    </div>
+  </footer>
+</template>

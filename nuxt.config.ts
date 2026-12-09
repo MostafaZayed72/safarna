@@ -1,0 +1,73 @@
+import { resolve } from 'node:path'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  future: {
+    compatibilityVersion: 4
+  },
+  devtools: { enabled: false },
+  vite: {
+    resolve: {
+      alias: {
+        [resolve(process.cwd(), 'node_modules/nuxt/node_modules/unctx/dist/index.mjs').replace(/\\/g, '/')]: 'unctx'
+      }
+    }
+  },
+  modules: [
+    '@nuxtjs/tailwindcss',
+    '@nuxtjs/i18n'
+  ],
+  css: [
+    'aos/dist/aos.css',
+    '~/assets/css/main.css'
+  ],
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: 'ar',
+    detectBrowserLanguage: false,
+    bundle: {
+      optimizeTranslationDirective: false
+    },
+    locales: [
+      { code: 'ar', name: 'العربية', dir: 'rtl', file: 'ar.ts' },
+      { code: 'en', name: 'English', dir: 'ltr', file: 'en.ts' }
+    ],
+    langDir: 'locales'
+  },
+  runtimeConfig: {
+    adminUsername: process.env.ADMIN_USERNAME || 'admin',
+    adminPassword: process.env.ADMIN_PASSWORD || 'safarna2026',
+    smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
+    smtpPort: Number(process.env.SMTP_PORT || 587),
+    smtpSecure: process.env.SMTP_SECURE === 'true',
+    smtpUser: process.env.SMTP_USER || '',
+    smtpPass: process.env.SMTP_PASS || '',
+    bookingReceiverEmail: process.env.BOOKING_RECEIVER_EMAIL || '',
+    public: {
+      appName: process.env.NUXT_PUBLIC_APP_NAME || 'سفرنا للنقل السياحي',
+      contactPhone: process.env.NUXT_PUBLIC_CONTACT_PHONE || '01000000000',
+      contactWhatsApp: process.env.NUXT_PUBLIC_CONTACT_WHATSAPP || '201000000000',
+      facebookUrl: process.env.NUXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/Safarnatransport/'
+    }
+  },
+  app: {
+    head: {
+      title: 'سفرنا للنقل السياحي | Safarna Transportation',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
+        { name: 'description', content: 'شركة سفرنا للنقل السياحي - رحلات VIP، ملاكي لاموزين، هاي إيس، كوستر، وأتوبيسات 50 راكب لجميع محافظات مصر' },
+        { name: 'theme-color', content: '#070E1F' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+        }
+      ]
+    }
+  }
+})
