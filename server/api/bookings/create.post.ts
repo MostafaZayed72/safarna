@@ -29,6 +29,7 @@ export default defineEventHandler(async (event) => {
 
   const newBooking: BookingRecord = {
     id,
+    purpose: body.purpose === 'employee' ? 'employee' : 'trip',
     vehicleType: body.vehicleType,
     fromGov: body.fromGov,
     toGov: body.toGov,

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Award, Clock, Compass, Headphones, MapPin, ShieldCheck } from 'lucide-vue-next'
+import { Building2, Clock, Compass, Headphones, MapPin, ShieldCheck } from 'lucide-vue-next'
 import { POPULAR_ROUTES } from '~/composables/useGovernorates'
 
 const { t, locale } = useI18n()
 
 const features = [
-  { key: 'punctuality', icon: Clock, delay: 50 },
-  { key: 'captains', icon: Award, delay: 150 },
-  { key: 'comfort', icon: ShieldCheck, delay: 250 },
+  { key: 'corporate', icon: Building2, delay: 50 },
+  { key: 'trips', icon: Compass, delay: 150 },
+  { key: 'punctuality', icon: ShieldCheck, delay: 250 },
   { key: 'support', icon: Headphones, delay: 350 }
 ]
 </script>

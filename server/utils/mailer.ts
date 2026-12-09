@@ -3,6 +3,7 @@ import { readJsonFile } from './storage'
 
 export interface BookingRecord {
   id: string
+  purpose?: 'employee' | 'trip'
   vehicleType: 'limousine' | 'hiace' | 'coaster' | 'coach50'
   fromGov: string
   toGov: string
@@ -75,14 +76,16 @@ export async function sendBookingEmail(booking: BookingRecord): Promise<{ sent: 
 
   const vLabel = VEHICLE_LABELS[booking.vehicleType] || { ar: booking.vehicleType, en: booking.vehicleType }
   const tripLabel = booking.tripType === 'roundTrip' ? 'ذهاب وعودة (Round Trip)' : 'ذهاب فقط (One Way)'
+  const purposeLabel = booking.purpose === 'employee' ? 'نقل موظفين / شركات (Employee Shuttle)' : 'رحلة سياحية / خاصة (Tourist / Private Trip)'
 
   const html = `
     <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', Arial, sans-serif; background:#09090B; color:#F8FAFC; padding:32px; border-radius:16px; max-width:640px; margin:auto; border:1px solid #DC2626;">
       <div style="text-align:center; border-bottom:1px solid rgba(220,38,38,0.3); padding-bottom:20px; margin-bottom:24px;">
         <h1 style="color:#EF4444; margin:0; font-size:24px;">سفرنا للنقل السياحي | Safarna Transportation</h1>
-        <p style="color:#94A3B8; margin:8px 0 0;">طلب حجز رحلة جديد — رقم مرجعي: <strong style="color:#FCA5A5;">${booking.id}</strong></p>
+        <p style="color:#94A3B8; margin:8px 0 0;">طلب حجز جديد — رقم مرجعي: <strong style="color:#FCA5A5;">${booking.id}</strong></p>
       </div>
       <table style="width:100%; border-collapse:collapse; font-size:15px;">
+        <tr><td style="padding:10px; color:#94A3B8; width:40%;">نوع الخدمة:</td><td style="padding:10px; font-weight:bold; color:#FCA5A5;">${purposeLabel}</td></tr>
         <tr><td style="padding:10px; color:#94A3B8; width:40%;">نوع المركبة:</td><td style="padding:10px; font-weight:bold; color:#EF4444;">${vLabel.ar} (${vLabel.en})</td></tr>
         <tr><td style="padding:10px; color:#94A3B8;">محافظة الانطلاق:</td><td style="padding:10px; font-weight:bold;">${booking.fromGov}</td></tr>
         <tr><td style="padding:10px; color:#94A3B8;">محافظة الوصول:</td><td style="padding:10px; font-weight:bold;">${booking.toGov}</td></tr>

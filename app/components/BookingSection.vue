@@ -20,6 +20,7 @@ const vehicleOptions: { id: VehicleId; image: string }[] = [
 const todayStr = new Date().toISOString().split('T')[0]
 
 const form = reactive({
+  purpose: 'trip' as 'employee' | 'trip',
   vehicleType: (props.selectedVehicle || 'limousine') as VehicleId,
   fromGov: 'القاهرة',
   toGov: 'الإسكندرية',
@@ -138,6 +139,39 @@ const resetForm = () => {
 
         <!-- Booking Form -->
         <form v-else class="space-y-8" @submit.prevent="submitBooking">
+          <!-- Service Purpose Toggle -->
+          <div>
+            <label class="mb-3 block text-sm font-extrabold text-gold-600 dark:text-gold-300">
+              {{ t('booking.purposeLabel') }}
+            </label>
+            <div class="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-slate-100 p-1.5 dark:border-slate-700 dark:bg-navy-900/90">
+              <button
+                type="button"
+                :class="[
+                  'rounded-xl py-3 text-xs font-extrabold transition sm:text-sm',
+                  form.purpose === 'employee'
+                    ? 'bg-gold-500 text-white shadow-md'
+                    : 'text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white'
+                ]"
+                @click="form.purpose = 'employee'"
+              >
+                {{ t('booking.purposeEmployee') }}
+              </button>
+              <button
+                type="button"
+                :class="[
+                  'rounded-xl py-3 text-xs font-extrabold transition sm:text-sm',
+                  form.purpose === 'trip'
+                    ? 'bg-gold-500 text-white shadow-md'
+                    : 'text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white'
+                ]"
+                @click="form.purpose = 'trip'"
+              >
+                {{ t('booking.purposeTrip') }}
+              </button>
+            </div>
+          </div>
+
           <!-- Step 1: Select Vehicle -->
           <div>
             <h3 class="mb-4 text-base font-extrabold text-gold-600 dark:text-gold-300">

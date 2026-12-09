@@ -56,7 +56,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
-        { name: 'description', content: 'شركة سفرنا للنقل السياحي - رحلات VIP، ملاكي لاموزين، هاي إيس، كوستر، وأتوبيسات 50 راكب لجميع محافظات مصر' },
+        { name: 'description', content: 'شركة سفرنا للنقل السياحي ونقل الموظفين - تعاقدات الشركات والمصانع ورحلات VIP لجميع محافظات مصر' },
         { name: 'theme-color', content: '#09090B' }
       ],
       link: [

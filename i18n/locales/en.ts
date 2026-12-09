@@ -2,8 +2,8 @@
   "brand": {
     "name": "Safarna",
     "fullName": "Safarna Transportation",
-    "tagline": "Luxury Intercity Travel",
-    "badge": "Egypt's Premier Tourist & Private Transport"
+    "tagline": "Employee & Tourist Transportation",
+    "badge": "Egypt's Premier Employee & Trip Transport"
   },
   "nav": {
     "home": "Home",
@@ -15,10 +15,10 @@
     "bookNow": "Book Trip"
   },
   "hero": {
-    "pill": "24/7 VIP Tourist Transportation",
-    "titleLine1": "Travel Across Egypt",
-    "titleHighlight": "In Unmatched Luxury & Safety",
-    "subtitle": "From executive private limousines to 50-passenger VIP tour coaches, we connect all Egyptian governorates with a modern fleet and world-class punctuality.",
+    "pill": "24/7 Employee Shuttles & VIP Trips",
+    "titleLine1": "Your Trusted Partner for",
+    "titleHighlight": "Employee Shuttles & Luxury Trips",
+    "subtitle": "Integrated daily shuttle solutions for companies and factories, alongside VIP intercity and tourist trips across Egypt with modern limousines, HiAce vans, Coasters, and 50-passenger coaches.",
     "ctaPrimary": "Book Your Trip Now",
     "ctaSecondary": "Explore Fleet",
     "stats": {
@@ -35,7 +35,7 @@
   "fleet": {
     "sectionBadge": "SAFARNA FLEET",
     "sectionTitle": "Choose Your Ideal Vehicle",
-    "sectionSubtitle": "Four luxury categories fully equipped for executives, families, corporate teams, and large tourist groups.",
+    "sectionSubtitle": "Four modern categories equipped for daily employee & corporate shuttles, as well as tourist, family, and group trips nationwide.",,
     "passengers": "Passengers",
     "selectBtn": "Book This Vehicle",
     "vehicles": {
@@ -71,8 +71,11 @@
   },
   "booking": {
     "badge": "INSTANT RESERVATION",
-    "title": "Book Your Journey in Simple Steps",
-    "subtitle": "Select your vehicle category, schedule, departure and destination governorates — your request is sent directly to our dispatch team.",
+    "title": "Book Your Trip or Employee Shuttle",
+    "subtitle": "Whether booking a private trip or an employee shuttle contract for your company, choose your vehicle, route, and schedule.",
+    "purposeLabel": "Service Type",
+    "purposeEmployee": "Employee / Corporate Shuttle",
+    "purposeTrip": "Tourist / Private Trip",
     "step1": "1. Select Vehicle Class",
     "step2": "2. Route & Schedule",
     "step3": "3. Contact Details",
@@ -103,25 +106,25 @@
     "errorSameGov": "Destination governorate cannot be the same as departure"
   },
   "services": {
-    "badge": "WHY SAFARNA?",
-    "title": "Redefining Tourist Transportation",
-    "subtitle": "Combining luxury, strict punctuality, and total safety across every kilometer of your journey.",
+    "badge": "INTEGRATED TRANSPORT",
+    "title": "Professional Solutions for Employees & Trips",
+    "subtitle": "Serving corporations and factories with strict daily schedules while delivering luxury tourist and private trips across Egypt.",
     "items": {
+      "corporate": {
+        "title": "Employee & Corporate Shuttles",
+        "desc": "Monthly and annual shuttle contracts for companies, factories, and banks with fixed routes and shift schedules."
+      },
+      "trips": {
+        "title": "Tourist & Private Trips",
+        "desc": "Daily intercity rides, coastal vacations, and airport VIP transfers across all Egyptian governorates."
+      },
       "punctuality": {
-        "title": "Exact Punctuality",
-        "desc": "Strict adherence to pickup and arrival times so your business schedule or vacation runs smoothly."
-      },
-      "captains": {
-        "title": "Certified Pro Captains",
-        "desc": "Experienced highway and coastal drivers trained in hospitality, defensive driving, and passenger care."
-      },
-      "comfort": {
-        "title": "Modern Climate-Controlled Fleet",
-        "desc": "Every vehicle undergoes rigorous pre-trip inspection for spotless cleanliness and peak comfort."
+        "title": "Strict Punctuality & Safety",
+        "desc": "Certified highway captains and vehicles undergoing rigorous pre-trip safety and cleanliness inspections."
       },
       "support": {
-        "title": "24/7 Live Support",
-        "desc": "Dedicated operations team available via phone and WhatsApp before, during, and after your trip."
+        "title": "24/7 Operations Room",
+        "desc": "Dedicated dispatch and customer care team tracking every shuttle route and trip via phone and WhatsApp."
       }
     }
   },
@@ -132,7 +135,7 @@
     "popularTitle": "Popular Routes"
   },
   "footer": {
-    "about": "Safarna Transportation — Your trusted partner for VIP Limousines, Toyota HiAce, Coaster, and 50-Passenger Tour Coaches across all of Egypt.",
+    "about": "Safarna Transportation — Your trusted partner for corporate employee shuttles, VIP Limousines, Toyota HiAce, Coaster, and 50-Passenger Tour Coaches across Egypt.",
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us",
     "followFacebook": "Follow us on Facebook",
