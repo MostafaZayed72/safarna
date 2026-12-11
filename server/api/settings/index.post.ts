@@ -1,4 +1,4 @@
-import { writeJsonFile } from '../../utils/storage'
+import { saveSiteSettings } from '../../utils/db'
 import { getSiteSettings, type SiteSettings } from '../../utils/mailer'
 
 export default defineEventHandler(async (event) => {
@@ -13,6 +13,6 @@ export default defineEventHandler(async (event) => {
     heroVideoUrl: body.heroVideoUrl !== undefined ? body.heroVideoUrl.trim() : current.heroVideoUrl
   }
 
-  await writeJsonFile('settings.json', updated)
+  await saveSiteSettings(updated)
   return { success: true, settings: updated }
 })

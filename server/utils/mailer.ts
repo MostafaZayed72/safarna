@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer'
 import { readJsonFile } from './storage'
+import { getSupabaseClient } from './supabase'
 
 export interface BookingRecord {
   id: string
@@ -14,6 +15,9 @@ export interface BookingRecord {
   customerPhone: string
   customerEmail?: string
   notes?: string
+  estimatedPrice?: number
+  driverId?: string | null
+  vehicleId?: string | null
   status: 'pending' | 'confirmed' | 'completed' | 'cancelled'
   emailSent?: boolean
   createdAt: string
@@ -44,6 +48,19 @@ const VEHICLE_LABELS: Record<string, { ar: string; en: string }> = {
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   const config = useRuntimeConfig()
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { data, error } = await sb.from('site_settings').select('*').eq('id', 1).single()
+    if (!error && data) {
+      return {
+        receiverEmail: data.receiver_email || config.bookingReceiverEmail || '',
+        contactPhone: data.contact_phone || config.public.contactPhone || DEFAULT_SETTINGS.contactPhone,
+        contactWhatsApp: data.contact_whatsapp || config.public.contactWhatsApp || DEFAULT_SETTINGS.contactWhatsApp,
+        facebookUrl: data.facebook_url || config.public.facebookUrl || DEFAULT_SETTINGS.facebookUrl,
+        heroVideoUrl: data.hero_video_url || DEFAULT_SETTINGS.heroVideoUrl
+      }
+    }
+  }
   const saved = await readJsonFile<Partial<SiteSettings>>('settings.json', {})
   return {
     receiverEmail: saved.receiverEmail || config.bookingReceiverEmail || '',

@@ -35,6 +35,8 @@ export default defineNuxtConfig({
     langDir: 'locales'
   },
   runtimeConfig: {
+    supabaseUrl: process.env.SUPABASE_URL || '',
+    supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY || process.env.SUPABASE_ANON_KEY || '',
     adminUsername: process.env.ADMIN_USERNAME || 'admin',
     adminPassword: process.env.ADMIN_PASSWORD || 'safarna2026',
     smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',

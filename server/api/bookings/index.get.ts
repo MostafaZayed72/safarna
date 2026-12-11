@@ -1,9 +1,6 @@
-import { readJsonFile } from '../../utils/storage'
-import type { BookingRecord } from '../../utils/mailer'
+import { listBookings } from '../../utils/db'
 
 export default defineEventHandler(async () => {
-  const bookings = await readJsonFile<BookingRecord[]>('bookings.json', [])
-  return {
-    bookings: bookings.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-  }
+  const bookings = await listBookings()
+  return { bookings }
 })

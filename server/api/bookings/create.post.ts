@@ -1,4 +1,4 @@
-import { readJsonFile, writeJsonFile } from '../../utils/storage'
+import { createBooking } from '../../utils/db'
 import { sendBookingEmail, type BookingRecord } from '../../utils/mailer'
 
 const VALID_VEHICLES = ['limousine', 'hiace', 'coaster', 'coach50'] as const
@@ -23,7 +23,6 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'لا يمكن أن تكون محافظة الوصول هي نفس محافظة الانطلاق' })
   }
 
-  const bookings = await readJsonFile<BookingRecord[]>('bookings.json', [])
   const randomCode = Math.floor(1000 + Math.random() * 9000)
   const id = `SAF-${new Date().getFullYear()}-${randomCode}`
 
@@ -40,6 +39,9 @@ export default defineEventHandler(async (event) => {
     customerPhone: body.customerPhone.trim(),
     customerEmail: body.customerEmail?.trim() || '',
     notes: body.notes?.trim() || '',
+    estimatedPrice: Number(body.estimatedPrice || 0),
+    driverId: null,
+    vehicleId: null,
     status: 'pending',
     emailSent: false,
     createdAt: new Date().toISOString()
@@ -53,12 +55,11 @@ export default defineEventHandler(async (event) => {
     console.error('[Safarna Mailer] Failed to send email:', err)
   }
 
-  bookings.unshift(newBooking)
-  await writeJsonFile('bookings.json', bookings)
+  const saved = await createBooking(newBooking)
 
   return {
     success: true,
-    booking: newBooking,
+    booking: saved,
     emailSent: emailResult.sent
   }
 })
