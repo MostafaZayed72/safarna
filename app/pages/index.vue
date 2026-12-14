@@ -6,7 +6,7 @@ const handleSelectVehicle = (id: VehicleId) => {
   selectedVehicle.value = id
 }
 </script>
-ق
+
 <template>
   <div>
     <Navbar />
