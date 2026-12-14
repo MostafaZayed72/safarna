@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Download, Globe, Menu, ShieldCheck, X } from 'lucide-vue-next'
+import { Download, Globe, Menu, X } from 'lucide-vue-next'
 
 const { t, locale, setLocale } = useI18n()
 const { isInstalled, triggerInstall } = usePwaInstall()
@@ -92,14 +92,6 @@ onUnmounted(() => {
           <span>{{ locale === 'ar' ? 'English' : 'العربية' }}</span>
         </button>
 
-        <NuxtLink
-          to="/admin"
-          class="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2 text-xs font-semibold text-navy-800 transition hover:border-sapphire-400 dark:border-slate-700/80 dark:bg-navy-900/70 dark:text-slate-300 dark:hover:text-white"
-        >
-          <ShieldCheck class="h-4 w-4 text-sapphire-400" />
-          <span>{{ t('nav.admin') }}</span>
-        </NuxtLink>
-
         <a
           href="#booking"
           class="gold-btn rounded-xl px-5 py-2.5 text-sm font-extrabold"
@@ -153,14 +145,6 @@ onUnmounted(() => {
           >
             {{ link.label }}
           </a>
-          <NuxtLink
-            to="/admin"
-            class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-navy-800 dark:border-slate-700/70 dark:text-slate-300"
-            @click="mobileOpen = false"
-          >
-            <ShieldCheck class="h-4 w-4 text-sapphire-400" />
-            <span>{{ t('nav.admin') }}</span>
-          </NuxtLink>
           <button
             v-if="!isInstalled"
             type="button"
