@@ -8,6 +8,11 @@ export function usePwaInstall() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent)
   })
 
+  const isAndroid = computed(() => {
+    if (!import.meta.client) return false
+    return /android/i.test(navigator.userAgent)
+  })
+
   const initPwa = () => {
     if (!import.meta.client) return
 
@@ -19,6 +24,12 @@ export function usePwaInstall() {
       hasNativePrompt.value = true
     }
 
+    window.addEventListener('beforeinstallprompt', (e: Event) => {
+      e.preventDefault()
+      ;(window as any).__safarna_pwa_prompt = e
+      hasNativePrompt.value = true
+    })
+
     window.addEventListener('safarna:prompt-ready', () => {
       hasNativePrompt.value = true
     })
@@ -27,6 +38,7 @@ export function usePwaInstall() {
       isInstalled.value = true
       hasNativePrompt.value = false
       ;(window as any).__safarna_pwa_prompt = null
+      showGuideModal.value = false
     })
   }
 
@@ -34,7 +46,7 @@ export function usePwaInstall() {
     if (!import.meta.client) return
     const promptEvent = (window as any).__safarna_pwa_prompt
     if (promptEvent) {
-      promptEvent.prompt()
+      await promptEvent.prompt()
       const { outcome } = await promptEvent.userChoice
       if (outcome === 'accepted') {
         isInstalled.value = true
@@ -46,12 +58,20 @@ export function usePwaInstall() {
     }
   }
 
+  const openInChrome = () => {
+    if (!import.meta.client) return
+    const url = window.location.href.replace(/^https?:\/\//, '')
+    window.location.href = `intent://${url}#Intent;scheme=https;package=com.android.chrome;end`
+  }
+
   return {
     isInstalled,
     hasNativePrompt,
     isIos,
+    isAndroid,
     showGuideModal,
     initPwa,
-    triggerInstall
+    triggerInstall,
+    openInChrome
   }
 }
