@@ -47,6 +47,14 @@ interface Booking {
 }
 
 const { t, locale, setLocale } = useI18n()
+const { isInstalled, triggerInstall } = usePwaInstall()
+
+useHead({
+  title: 'إدارة سفرنا | Safarna Admin',
+  link: [
+    { rel: 'manifest', href: '/admin-manifest.json', key: 'pwa-manifest' }
+  ]
+})
 
 const isAuthenticated = ref(false)
 const loginForm = reactive({ username: '', password: '' })
@@ -414,6 +422,16 @@ const whatsAppCustomerUrl = (b: Booking) => {
             <span>{{ supabaseConnected ? t('admin.supabaseLive') : t('admin.localFallback') }}</span>
           </div>
 
+          <button
+            v-if="!isInstalled"
+            type="button"
+            class="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-xs font-extrabold text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400"
+            @click="triggerInstall"
+          >
+            <Download class="h-4 w-4" />
+            <span>{{ locale === 'ar' ? 'تثبيت لوحة التحكم كتطبيق' : 'Install Admin App' }}</span>
+          </button>
+
           <NuxtLink
             to="/"
             class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-navy-800 hover:border-gold-400 dark:border-slate-700 dark:bg-navy-800 dark:text-slate-200"
@@ -451,6 +469,15 @@ const whatsAppCustomerUrl = (b: Booking) => {
           </div>
 
           <div class="flex items-center gap-2.5">
+            <button
+              v-if="!isInstalled"
+              type="button"
+              class="hidden items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-extrabold text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400 sm:flex"
+              @click="triggerInstall"
+            >
+              <Download class="h-4 w-4" />
+              <span>{{ locale === 'ar' ? 'تثبيت التطبيق' : 'Install App' }}</span>
+            </button>
             <button
               type="button"
               class="rounded-xl border border-slate-200 bg-white p-2.5 text-navy-900 transition hover:border-gold-400 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-200"

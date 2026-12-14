@@ -59,15 +59,39 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
         { name: 'description', content: 'شركة سفرنا للنقل السياحي ونقل الموظفين - تعاقدات الشركات والمصانع ورحلات VIP لجميع محافظات مصر' },
-        { name: 'theme-color', content: '#09090B' }
+        { name: 'theme-color', content: '#09090B' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+        { name: 'apple-mobile-web-app-title', content: 'سفرنا' }
       ],
       link: [
+        { rel: 'manifest', href: '/manifest.json', key: 'pwa-manifest' },
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'apple-touch-icon', sizes: '192x192', href: '/icon-192.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap'
+        }
+      ],
+      script: [
+        {
+          innerHTML: `
+            (function() {
+              window.__safarna_pwa_prompt = null;
+              window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+                window.__safarna_pwa_prompt = e;
+                window.dispatchEvent(new CustomEvent('safarna:prompt-ready'));
+              });
+              if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(function() {});
+              }
+            })();
+          `,
+          type: 'text/javascript'
         }
       ]
     }

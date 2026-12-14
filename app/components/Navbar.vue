@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Globe, Menu, ShieldCheck, X } from 'lucide-vue-next'
+import { Download, Globe, Menu, ShieldCheck, X } from 'lucide-vue-next'
 
 const { t, locale, setLocale } = useI18n()
+const { isInstalled, triggerInstall } = usePwaInstall()
 const isScrolled = ref(false)
 const mobileOpen = ref(false)
 
@@ -71,6 +72,16 @@ onUnmounted(() => {
       <!-- Actions -->
       <div class="hidden items-center gap-2.5 lg:flex">
         <ThemeToggle />
+
+        <button
+          v-if="!isInstalled"
+          type="button"
+          class="flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-extrabold text-emerald-600 transition hover:bg-emerald-500/20 dark:text-emerald-400"
+          @click="triggerInstall"
+        >
+          <Download class="h-4 w-4" />
+          <span>{{ locale === 'ar' ? 'حمّل التطبيق' : 'Install App' }}</span>
+        </button>
 
         <button
           type="button"
@@ -150,6 +161,15 @@ onUnmounted(() => {
             <ShieldCheck class="h-4 w-4 text-sapphire-400" />
             <span>{{ t('nav.admin') }}</span>
           </NuxtLink>
+          <button
+            v-if="!isInstalled"
+            type="button"
+            class="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-sm font-extrabold text-emerald-600 dark:text-emerald-400"
+            @click="triggerInstall(); mobileOpen = false"
+          >
+            <Download class="h-4 w-4" />
+            <span>{{ locale === 'ar' ? 'حمّل التطبيق كموبايل أب' : 'Install Mobile App' }}</span>
+          </button>
           <a
             href="#booking"
             class="gold-btn mt-1 rounded-xl py-3 text-center text-sm font-extrabold"
