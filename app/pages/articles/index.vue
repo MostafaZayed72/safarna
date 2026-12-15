@@ -79,6 +79,11 @@ useSeoMeta({
   ogUrl: `${siteOrigin}/articles`,
   ogImage: () =>
     featuredArticle.value ? `${siteOrigin}${featuredArticle.value.image}` : `${siteOrigin}/images/articles/employee-shuttle-contracts-egypt.jpg`,
+  ogImageSecureUrl: () =>
+    featuredArticle.value ? `${siteOrigin}${featuredArticle.value.image}` : `${siteOrigin}/images/articles/employee-shuttle-contracts-egypt.jpg`,
+  ogImageType: 'image/jpeg',
+  ogImageWidth: 1200,
+  ogImageHeight: 675,
   twitterCard: 'summary_large_image'
 })
 
