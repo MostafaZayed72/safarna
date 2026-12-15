@@ -10,6 +10,7 @@ export default {
     "fleet": "أسطولنا",
     "services": "خدماتنا",
     "routes": "المحافظات",
+    "articles": "المقالات",
     "book": "احجز رحلتك",
     "admin": "لوحة الإدارة",
     "bookNow": "احجز الآن"

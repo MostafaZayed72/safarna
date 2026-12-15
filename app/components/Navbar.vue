@@ -12,11 +12,12 @@ const toggleLocale = async () => {
 }
 
 const navLinks = computed(() => [
-  { href: '#hero', label: t('nav.home') },
-  { href: '#fleet', label: t('nav.fleet') },
-  { href: '#services', label: t('nav.services') },
-  { href: '#routes', label: t('nav.routes') },
-  { href: '#booking', label: t('nav.book') }
+  { href: '/#hero', label: t('nav.home') },
+  { href: '/#fleet', label: t('nav.fleet') },
+  { href: '/#services', label: t('nav.services') },
+  { href: '/#routes', label: t('nav.routes') },
+  { href: '/articles', label: t('nav.articles') },
+  { href: '/#booking', label: t('nav.book') }
 ])
 
 const onScroll = () => {
@@ -44,7 +45,7 @@ onUnmounted(() => {
   >
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <!-- Brand Logo -->
-      <a href="#hero" class="group flex items-center">
+      <NuxtLink to="/#hero" class="group flex items-center">
         <div class="relative overflow-hidden rounded-xl border border-gold-500/25 bg-white px-2.5 py-1.5 shadow-md transition-transform duration-300 group-hover:scale-105">
           <img
             src="/images/safarna-logo.png"
@@ -52,21 +53,21 @@ onUnmounted(() => {
             class="h-10 w-auto object-contain sm:h-11"
           />
         </div>
-      </a>
+      </NuxtLink>
 
       <!-- Desktop Nav -->
       <nav class="hidden items-center gap-7 lg:flex">
-        <a
+        <NuxtLink
           v-for="link in navLinks"
           :key="link.href"
-          :href="link.href"
+          :to="link.href"
           :class="[
             'text-sm font-semibold transition-colors hover:text-gold-500 dark:hover:text-gold-400',
             isScrolled ? 'text-navy-900 dark:text-slate-200' : 'text-slate-200'
           ]"
         >
           {{ link.label }}
-        </a>
+        </NuxtLink>
       </nav>
 
       <!-- Actions -->
@@ -92,12 +93,12 @@ onUnmounted(() => {
           <span>{{ locale === 'ar' ? 'English' : 'العربية' }}</span>
         </button>
 
-        <a
-          href="#booking"
+        <NuxtLink
+          to="/#booking"
           class="gold-btn rounded-xl px-5 py-2.5 text-sm font-extrabold"
         >
           {{ t('nav.bookNow') }}
-        </a>
+        </NuxtLink>
       </div>
 
       <!-- Mobile Controls -->
@@ -136,15 +137,15 @@ onUnmounted(() => {
         class="mx-4 mt-3 rounded-2xl border border-gold-500/25 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:bg-navy-900/95 lg:hidden"
       >
         <div class="flex flex-col gap-3">
-          <a
+          <NuxtLink
             v-for="link in navLinks"
             :key="link.href"
-            :href="link.href"
+            :to="link.href"
             class="rounded-xl px-3 py-2.5 text-base font-bold text-navy-900 hover:bg-slate-100 hover:text-gold-600 dark:text-slate-100 dark:hover:bg-navy-800 dark:hover:text-gold-400"
             @click="mobileOpen = false"
           >
             {{ link.label }}
-          </a>
+          </NuxtLink>
           <button
             v-if="!isInstalled"
             type="button"
@@ -154,13 +155,13 @@ onUnmounted(() => {
             <Download class="h-4 w-4" />
             <span>{{ locale === 'ar' ? 'حمّل التطبيق كموبايل أب' : 'Install Mobile App' }}</span>
           </button>
-          <a
-            href="#booking"
+          <NuxtLink
+            to="/#booking"
             class="gold-btn mt-1 rounded-xl py-3 text-center text-sm font-extrabold"
             @click="mobileOpen = false"
           >
             {{ t('nav.bookNow') }}
-          </a>
+          </NuxtLink>
         </div>
       </div>
     </Transition>

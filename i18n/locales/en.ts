@@ -10,6 +10,7 @@ export default {
     "fleet": "Our Fleet",
     "services": "Services",
     "routes": "Governorates",
+    "articles": "Articles",
     "book": "Book Now",
     "admin": "Admin",
     "bookNow": "Book Trip"
