@@ -11,6 +11,7 @@ export default {
     "services": "Services",
     "routes": "Governorates",
     "gallery": "Photo Gallery",
+    "articles": "Articles",
     "book": "Book Now",
     "admin": "Admin",
     "bookNow": "Book Trip"

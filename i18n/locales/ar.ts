@@ -11,6 +11,7 @@ export default {
     "services": "خدماتنا",
     "routes": "المحافظات",
     "gallery": "معرض الصور",
+    "articles": "المقالات",
     "book": "احجز رحلتك",
     "admin": "لوحة الإدارة",
     "bookNow": "احجز الآن"

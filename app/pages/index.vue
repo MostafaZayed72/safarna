@@ -15,6 +15,8 @@ const handleSelectVehicle = (id: VehicleId) => {
       <FleetSection @select-vehicle="handleSelectVehicle" />
       <BookingSection :selected-vehicle="selectedVehicle" />
       <ServicesAndRoutesSection />
+      <PartnersSection />
+      <ArticlesPreviewSection />
     </main>
     <Footer />
     <FloatingWhatsApp />
