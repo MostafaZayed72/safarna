@@ -40,10 +40,11 @@ onMounted(async () => {
         <div class="md:col-span-3">
           <h4 class="text-sm font-extrabold text-navy-900 dark:text-white">{{ t('footer.quickLinks') }}</h4>
           <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-            <li><a href="#hero" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.home') }}</a></li>
-            <li><a href="#fleet" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.fleet') }}</a></li>
-            <li><a href="#services" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.services') }}</a></li>
-            <li><a href="#booking" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.book') }}</a></li>
+            <li><a href="/#hero" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.home') }}</a></li>
+            <li><a href="/#fleet" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.fleet') }}</a></li>
+            <li><a href="/#services" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.services') }}</a></li>
+            <li><NuxtLink to="/gallery" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.gallery') }}</NuxtLink></li>
+            <li><a href="/#booking" class="hover:text-gold-500 dark:hover:text-gold-400">{{ t('nav.book') }}</a></li>
           </ul>
         </div>
 

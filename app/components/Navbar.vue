@@ -12,11 +12,12 @@ const toggleLocale = async () => {
 }
 
 const navLinks = computed(() => [
-  { href: '#hero', label: t('nav.home') },
-  { href: '#fleet', label: t('nav.fleet') },
-  { href: '#services', label: t('nav.services') },
-  { href: '#routes', label: t('nav.routes') },
-  { href: '#booking', label: t('nav.book') }
+  { href: '/#hero', label: t('nav.home'), isRoute: false },
+  { href: '/#fleet', label: t('nav.fleet'), isRoute: false },
+  { href: '/#services', label: t('nav.services'), isRoute: false },
+  { href: '/#routes', label: t('nav.routes'), isRoute: false },
+  { href: '/gallery', label: t('nav.gallery'), isRoute: true },
+  { href: '/#booking', label: t('nav.book'), isRoute: false }
 ])
 
 const onScroll = () => {
@@ -56,17 +57,28 @@ onUnmounted(() => {
 
       <!-- Desktop Nav -->
       <nav class="hidden items-center gap-7 lg:flex">
-        <a
-          v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
-          :class="[
-            'text-sm font-semibold transition-colors hover:text-gold-500 dark:hover:text-gold-400',
-            isScrolled ? 'text-navy-900 dark:text-slate-200' : 'text-slate-200'
-          ]"
-        >
-          {{ link.label }}
-        </a>
+        <template v-for="link in navLinks" :key="link.href">
+          <NuxtLink
+            v-if="link.isRoute"
+            :to="link.href"
+            :class="[
+              'text-sm font-semibold transition-colors hover:text-gold-500 dark:hover:text-gold-400',
+              isScrolled ? 'text-navy-900 dark:text-slate-200' : 'text-slate-200'
+            ]"
+          >
+            {{ link.label }}
+          </NuxtLink>
+          <a
+            v-else
+            :href="link.href"
+            :class="[
+              'text-sm font-semibold transition-colors hover:text-gold-500 dark:hover:text-gold-400',
+              isScrolled ? 'text-navy-900 dark:text-slate-200' : 'text-slate-200'
+            ]"
+          >
+            {{ link.label }}
+          </a>
+        </template>
       </nav>
 
       <!-- Actions -->
@@ -136,15 +148,24 @@ onUnmounted(() => {
         class="mx-4 mt-3 rounded-2xl border border-gold-500/25 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:bg-navy-900/95 lg:hidden"
       >
         <div class="flex flex-col gap-3">
-          <a
-            v-for="link in navLinks"
-            :key="link.href"
-            :href="link.href"
-            class="rounded-xl px-3 py-2.5 text-base font-bold text-navy-900 hover:bg-slate-100 hover:text-gold-600 dark:text-slate-100 dark:hover:bg-navy-800 dark:hover:text-gold-400"
-            @click="mobileOpen = false"
-          >
-            {{ link.label }}
-          </a>
+          <template v-for="link in navLinks" :key="link.href">
+            <NuxtLink
+              v-if="link.isRoute"
+              :to="link.href"
+              class="rounded-xl px-3 py-2.5 text-base font-bold text-navy-900 hover:bg-slate-100 hover:text-gold-600 dark:text-slate-100 dark:hover:bg-navy-800 dark:hover:text-gold-400"
+              @click="mobileOpen = false"
+            >
+              {{ link.label }}
+            </NuxtLink>
+            <a
+              v-else
+              :href="link.href"
+              class="rounded-xl px-3 py-2.5 text-base font-bold text-navy-900 hover:bg-slate-100 hover:text-gold-600 dark:text-slate-100 dark:hover:bg-navy-800 dark:hover:text-gold-400"
+              @click="mobileOpen = false"
+            >
+              {{ link.label }}
+            </a>
+          </template>
           <button
             v-if="!isInstalled"
             type="button"

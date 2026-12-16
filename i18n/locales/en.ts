@@ -10,6 +10,7 @@ export default {
     "fleet": "Our Fleet",
     "services": "Services",
     "routes": "Governorates",
+    "gallery": "Photo Gallery",
     "book": "Book Now",
     "admin": "Admin",
     "bookNow": "Book Trip"
@@ -146,6 +147,25 @@ export default {
     "scrollTop": "Back to Top",
     "currency": "EGP"
   },
+  "gallery": {
+    "badge": "SAFARNA GALLERY",
+    "title": "Our Fleet & Journeys in Pictures",
+    "subtitle": "Explore our luxury vehicles, daily employee shuttle operations, and tourist trips across Egypt.",
+    "all": "All",
+    "categories": {
+      "fleet": "Fleet",
+      "trips": "Tourist Trips",
+      "employees": "Employee Shuttles",
+      "events": "Events & Conferences"
+    },
+    "empty": "No photos in this category yet.",
+    "uploadTitle": "Upload New Photos to Gallery",
+    "uploadHint": "Select one or multiple photos (automatically optimized for fast loading)",
+    "photoTitle": "Photo Title (Optional)",
+    "categoryLabel": "Category",
+    "uploadBtn": "Upload Photos",
+    "viewPublic": "Open Public Gallery"
+  },
   "admin": {
     "loginTitle": "Safarna Admin Portal",
     "loginSubtitle": "Sign in to manage bookings, employee contracts, fleet, and reports",
@@ -160,6 +180,7 @@ export default {
     "contracts": "Employee Contracts",
     "fleetMgmt": "Fleet Vehicles",
     "driversMgmt": "Drivers & Captains",
+    "galleryMgmt": "Photo Gallery",
     "settings": "Settings & Database",
     "supabaseLive": "Supabase Connected",
     "localFallback": "Local Fallback Mode",

@@ -42,6 +42,14 @@ export interface DriverRecord {
   createdAt: string
 }
 
+export interface GalleryPhotoRecord {
+  id: string
+  title: string
+  category: 'fleet' | 'trips' | 'employees' | 'events'
+  imageData: string
+  createdAt: string
+}
+
 // --- Mappers ---
 function mapBookingFromDb(row: any): BookingRecord {
   return {
@@ -108,6 +116,16 @@ function mapDriverFromDb(row: any): DriverRecord {
     assignedVehicleId: row.assigned_vehicle_id || null,
     status: row.status || 'active',
     notes: row.notes || '',
+    createdAt: row.created_at
+  }
+}
+
+function mapGalleryFromDb(row: any): GalleryPhotoRecord {
+  return {
+    id: row.id,
+    title: row.title || '',
+    category: row.category || 'fleet',
+    imageData: row.image_data,
     createdAt: row.created_at
   }
 }
@@ -456,4 +474,53 @@ export async function saveSiteSettings(updated: SiteSettings): Promise<SiteSetti
   }
   await writeJsonFile('settings.json', updated)
   return updated
+}
+
+// --- Gallery Photos ---
+export async function listGalleryPhotos(): Promise<GalleryPhotoRecord[]> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { data, error } = await sb
+      .from('gallery_photos')
+      .select('*')
+      .order('created_at', { ascending: false })
+    if (!error && data) return data.map(mapGalleryFromDb)
+  }
+  const local = await readJsonFile<GalleryPhotoRecord[]>('gallery.json', [])
+  return local.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+}
+
+export async function createGalleryPhoto(photo: GalleryPhotoRecord): Promise<GalleryPhotoRecord> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { data, error } = await sb
+      .from('gallery_photos')
+      .insert({
+        id: photo.id,
+        title: photo.title,
+        category: photo.category,
+        image_data: photo.imageData,
+        created_at: photo.createdAt
+      })
+      .select()
+      .single()
+    if (!error && data) return mapGalleryFromDb(data)
+  }
+  const items = await readJsonFile<GalleryPhotoRecord[]>('gallery.json', [])
+  items.unshift(photo)
+  await writeJsonFile('gallery.json', items)
+  return photo
+}
+
+export async function deleteGalleryPhoto(id: string): Promise<boolean> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { error } = await sb.from('gallery_photos').delete().eq('id', id)
+    return !error
+  }
+  const items = await readJsonFile<GalleryPhotoRecord[]>('gallery.json', [])
+  const filtered = items.filter((p) => p.id !== id)
+  if (filtered.length === items.length) return false
+  await writeJsonFile('gallery.json', filtered)
+  return true
 }

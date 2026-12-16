@@ -9,6 +9,7 @@ import {
   Download,
   ExternalLink,
   Globe,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Mail,
@@ -61,7 +62,7 @@ const loginForm = reactive({ username: '', password: '' })
 const loginError = ref('')
 const isLoggingIn = ref(false)
 
-type AdminTab = 'overview' | 'bookings' | 'contracts' | 'vehicles' | 'drivers' | 'settings'
+type AdminTab = 'overview' | 'bookings' | 'contracts' | 'vehicles' | 'drivers' | 'gallery' | 'settings'
 const activeTab = ref<AdminTab>('overview')
 const mobileSidebarOpen = ref(false)
 
@@ -70,6 +71,7 @@ const bookings = ref<Booking[]>([])
 const contracts = ref<any[]>([])
 const vehicles = ref<any[]>([])
 const drivers = ref<any[]>([])
+const galleryPhotos = ref<any[]>([])
 
 const summary = ref({
   total: 0,
@@ -126,11 +128,12 @@ const toggleLocale = async () => {
 const loadDashboard = async () => {
   isLoading.value = true
   try {
-    const [bRes, cRes, vRes, dRes, sRes, setRes] = await Promise.all([
+    const [bRes, cRes, vRes, dRes, gRes, sRes, setRes] = await Promise.all([
       $fetch<{ bookings: Booking[] }>('/api/bookings'),
       $fetch<{ contracts: any[] }>('/api/contracts'),
       $fetch<{ vehicles: any[] }>('/api/vehicles'),
       $fetch<{ drivers: any[] }>('/api/drivers'),
+      $fetch<{ photos: any[] }>('/api/gallery'),
       $fetch<{ supabaseConnected: boolean; summary: typeof summary.value }>('/api/stats/summary'),
       $fetch<{ settings: typeof settingsForm }>('/api/settings')
     ])
@@ -138,6 +141,7 @@ const loadDashboard = async () => {
     contracts.value = cRes.contracts || []
     vehicles.value = vRes.vehicles || []
     drivers.value = dRes.drivers || []
+    galleryPhotos.value = gRes.photos || []
     supabaseConnected.value = Boolean(sRes.supabaseConnected)
     if (sRes.summary) summary.value = sRes.summary
     if (setRes.settings) Object.assign(settingsForm, setRes.settings)
@@ -295,6 +299,7 @@ const navItems = computed(() => [
   { id: 'contracts' as AdminTab, label: t('admin.contracts'), icon: Briefcase, badge: summary.value.contractsActive || null },
   { id: 'vehicles' as AdminTab, label: t('admin.fleetMgmt'), icon: Bus, badge: summary.value.vehiclesTotal || null },
   { id: 'drivers' as AdminTab, label: t('admin.driversMgmt'), icon: Users, badge: summary.value.driversTotal || null },
+  { id: 'gallery' as AdminTab, label: t('admin.galleryMgmt'), icon: ImageIcon, badge: galleryPhotos.value.length || null },
   { id: 'settings' as AdminTab, label: t('admin.settings'), icon: Settings, badge: null }
 ])
 
@@ -660,7 +665,14 @@ const whatsAppCustomerUrl = (b: Booking) => {
             @refresh="loadDashboard"
           />
 
-          <!-- 6. Settings & Supabase -->
+          <!-- 6. Photo Gallery -->
+          <AdminGallery
+            v-else-if="activeTab === 'gallery'"
+            :photos="galleryPhotos"
+            @refresh="loadDashboard"
+          />
+
+          <!-- 7. Settings & Supabase -->
           <div v-else-if="activeTab === 'settings'" class="grid gap-6 lg:grid-cols-12">
             <div class="glass-card-3d rounded-3xl p-6 sm:p-8 lg:col-span-7">
               <h2 class="text-xl font-black text-navy-900 dark:text-white">{{ t('admin.settings') }}</h2>
