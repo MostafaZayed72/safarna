@@ -66,7 +66,8 @@ export default defineNuxtConfig({
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
-        { name: 'apple-mobile-web-app-title', content: 'سفرنا' }
+        { name: 'apple-mobile-web-app-title', content: 'سفرنا' },
+        { name: 'google-site-verification', content: 'zeFbhKuYGttQ-G5DVy8qp039pNjTlMGn3qnrNSuiigE' }
       ],
       link: [
         { rel: 'manifest', href: '/manifest.json', key: 'pwa-manifest' },
