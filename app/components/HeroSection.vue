@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDownLeft, ArrowUpRight, MapPin, Shield, Sparkles, Timer } from 'lucide-vue-next'
+import { ArrowDownLeft, ArrowUpRight, Shield, Sparkles, Timer } from 'lucide-vue-next'
 
 const { t, locale } = useI18n()
 
@@ -142,15 +142,6 @@ onMounted(async () => {
                 <p class="text-xs text-slate-400">{{ t('hero.floatingCard2Desc') }}</p>
               </div>
             </div>
-          </div>
-
-          <!-- Floating 3D Badge -->
-          <div
-            style="transform: translateZ(40px);"
-            class="animate-float-delayed absolute -bottom-6 -start-3 z-20 hidden items-center gap-2 rounded-2xl border border-gold-400/60 bg-navy-900 px-4 py-2.5 shadow-2xl sm:flex"
-          >
-            <MapPin class="h-4 w-4 text-gold-400" />
-            <span class="text-xs font-extrabold text-white">27 {{ t('hero.stats.governorates') }}</span>
           </div>
         </div>
       </div>
