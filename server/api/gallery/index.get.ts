@@ -1,6 +1,12 @@
-import { listGalleryPhotos } from '../../utils/db'
+import { isGallerySupabaseReady, listGalleryPhotos } from '../../utils/db'
 
 export default defineEventHandler(async () => {
-  const photos = await listGalleryPhotos()
-  return { photos }
+  const [photos, supabaseReady] = await Promise.all([
+    listGalleryPhotos(),
+    isGallerySupabaseReady()
+  ])
+  return {
+    photos,
+    supabaseReady
+  }
 })

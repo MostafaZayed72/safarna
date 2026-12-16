@@ -30,6 +30,7 @@ interface GalleryCategory {
 const props = defineProps<{
   photos: GalleryPhoto[]
   categories: GalleryCategory[]
+  supabaseReady?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -42,8 +43,10 @@ const title = ref('')
 const category = ref('fleet')
 const filterCat = ref('all')
 const selectedFiles = ref<File[]>([])
+const fileInput = ref<HTMLInputElement | null>(null)
 const isUploading = ref(false)
 const statusMsg = ref('')
+const errorMsg = ref('')
 
 // Categories Manager
 const showCatManager = ref(false)
@@ -121,6 +124,7 @@ const uploadPhotos = async () => {
   if (selectedFiles.value.length === 0) return
   isUploading.value = true
   statusMsg.value = ''
+  errorMsg.value = ''
   try {
     for (const file of selectedFiles.value) {
       const imageData = await compressImageToDataUrl(file)
@@ -134,11 +138,12 @@ const uploadPhotos = async () => {
       })
     }
     selectedFiles.value = []
+    if (fileInput.value) fileInput.value.value = ''
     title.value = ''
     statusMsg.value = locale.value === 'ar' ? 'تم رفع الصور إلى المعرض بنجاح!' : 'Photos uploaded successfully!'
     emit('refresh')
   } catch (err: any) {
-    statusMsg.value = err?.data?.statusMessage || 'Upload failed'
+    errorMsg.value = err?.data?.statusMessage || err?.message || (locale.value === 'ar' ? 'فشل رفع الصور' : 'Upload failed')
   } finally {
     isUploading.value = false
   }
@@ -146,6 +151,8 @@ const uploadPhotos = async () => {
 
 const seedDefaultFleet = async () => {
   isUploading.value = true
+  statusMsg.value = ''
+  errorMsg.value = ''
   try {
     const defaults = [
       { title: t('fleet.vehicles.limousine.name'), category: 'fleet', imageData: '/images/fleet/limousine.jpg' },
@@ -156,13 +163,17 @@ const seedDefaultFleet = async () => {
     for (const item of defaults) {
       await $fetch('/api/gallery', { method: 'POST', body: item })
     }
+    statusMsg.value = locale.value === 'ar' ? 'تم استيراد صور الأسطول بنجاح!' : 'Default fleet photos imported!'
     emit('refresh')
+  } catch (err: any) {
+    errorMsg.value = err?.data?.statusMessage || err?.message || (locale.value === 'ar' ? 'فشل استيراد الصور' : 'Import failed')
   } finally {
     isUploading.value = false
   }
 }
 
 const openEditPhoto = (photo: GalleryPhoto) => {
+  errorMsg.value = ''
   editTarget.value = photo
   editTitle.value = photo.title
   editCategory.value = photo.category
@@ -172,6 +183,7 @@ const openEditPhoto = (photo: GalleryPhoto) => {
 const savePhotoEdit = async () => {
   if (!editTarget.value) return
   isSavingEdit.value = true
+  errorMsg.value = ''
   try {
     let imageData: string | undefined
     if (editImageFile.value) {
@@ -186,7 +198,10 @@ const savePhotoEdit = async () => {
       }
     })
     editTarget.value = null
+    statusMsg.value = locale.value === 'ar' ? 'تم حفظ تعديل الصورة بنجاح!' : 'Photo updated successfully!'
     emit('refresh')
+  } catch (err: any) {
+    errorMsg.value = err?.data?.statusMessage || err?.message || (locale.value === 'ar' ? 'فشل تعديل الصورة' : 'Failed to update photo')
   } finally {
     isSavingEdit.value = false
   }
@@ -194,20 +209,32 @@ const savePhotoEdit = async () => {
 
 const removePhoto = async (id: string) => {
   if (!confirm(locale.value === 'ar' ? 'هل تريد حذف هذه الصورة؟' : 'Delete this photo?')) return
-  await $fetch(`/api/gallery/${id}`, { method: 'DELETE' })
-  emit('refresh')
+  errorMsg.value = ''
+  statusMsg.value = ''
+  try {
+    await $fetch(`/api/gallery/${id}`, { method: 'DELETE' })
+    statusMsg.value = locale.value === 'ar' ? 'تم حذف الصورة بنجاح' : 'Photo deleted'
+    emit('refresh')
+  } catch (err: any) {
+    errorMsg.value = err?.data?.statusMessage || err?.message || (locale.value === 'ar' ? 'فشل حذف الصورة' : 'Failed to delete photo')
+  }
 }
 
 // Category Actions
 const addCategory = async () => {
   if (!newCatAr.value.trim() || !newCatEn.value.trim()) return
-  await $fetch('/api/gallery/categories', {
-    method: 'POST',
-    body: { nameAr: newCatAr.value.trim(), nameEn: newCatEn.value.trim() }
-  })
-  newCatAr.value = ''
-  newCatEn.value = ''
-  emit('refresh')
+  errorMsg.value = ''
+  try {
+    await $fetch('/api/gallery/categories', {
+      method: 'POST',
+      body: { nameAr: newCatAr.value.trim(), nameEn: newCatEn.value.trim() }
+    })
+    newCatAr.value = ''
+    newCatEn.value = ''
+    emit('refresh')
+  } catch (err: any) {
+    errorMsg.value = err?.data?.statusMessage || err?.message || 'Failed to add category'
+  }
 }
 
 const startEditCat = (cat: GalleryCategory) => {
@@ -217,19 +244,29 @@ const startEditCat = (cat: GalleryCategory) => {
 }
 
 const saveEditCat = async (id: string) => {
-  await $fetch(`/api/gallery/categories/${id}`, {
-    method: 'PATCH',
-    body: { nameAr: editCatAr.value.trim(), nameEn: editCatEn.value.trim() }
-  })
-  editingCatId.value = null
-  emit('refresh')
+  errorMsg.value = ''
+  try {
+    await $fetch(`/api/gallery/categories/${id}`, {
+      method: 'PATCH',
+      body: { nameAr: editCatAr.value.trim(), nameEn: editCatEn.value.trim() }
+    })
+    editingCatId.value = null
+    emit('refresh')
+  } catch (err: any) {
+    errorMsg.value = err?.data?.statusMessage || err?.message || 'Failed to update category'
+  }
 }
 
 const deleteCategory = async (id: string) => {
   if (!confirm(locale.value === 'ar' ? 'حذف هذا التصنيف من الفلاتر؟' : 'Delete this category filter?')) return
-  await $fetch(`/api/gallery/categories/${id}`, { method: 'DELETE' })
-  if (filterCat.value === id) filterCat.value = 'all'
-  emit('refresh')
+  errorMsg.value = ''
+  try {
+    await $fetch(`/api/gallery/categories/${id}`, { method: 'DELETE' })
+    if (filterCat.value === id) filterCat.value = 'all'
+    emit('refresh')
+  } catch (err: any) {
+    errorMsg.value = err?.data?.statusMessage || err?.message || 'Failed to delete category'
+  }
 }
 </script>
 
@@ -259,6 +296,26 @@ const deleteCategory = async (id: string) => {
           <span>{{ t('gallery.viewPublic') }}</span>
         </NuxtLink>
       </div>
+    </div>
+
+    <!-- Supabase Table Missing Warning -->
+    <div
+      v-if="supabaseReady === false"
+      class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs font-bold leading-relaxed text-amber-800 dark:text-amber-300"
+    >
+      {{
+        locale === 'ar'
+          ? 'تنبيه مهم: جداول المعرض (gallery_photos و gallery_categories) غير مُنشأة في قاعدة بيانات Supabase حتى الآن. يرجى تشغيل كود SQL الموجود في ملف supabase_schema.sql داخل Supabase SQL Editor ليتم حفظ الصور والتعديلات والحذف بشكل دائم.'
+          : 'Notice: Gallery tables (gallery_photos, gallery_categories) are not created in Supabase yet. Run the SQL in supabase_schema.sql inside Supabase SQL Editor for permanent cloud persistence.'
+      }}
+    </div>
+
+    <!-- Error / Status Alert -->
+    <div
+      v-if="errorMsg"
+      class="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-4 text-xs font-bold text-rose-600 dark:text-rose-400"
+    >
+      {{ errorMsg }}
     </div>
 
     <!-- Categories & Filters Management Panel -->
@@ -369,6 +426,7 @@ const deleteCategory = async (id: string) => {
         <div>
           <label class="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">{{ locale === 'ar' ? 'اختر الصور' : 'Select Photos' }}</label>
           <input
+            ref="fileInput"
             type="file"
             accept="image/*"
             multiple
