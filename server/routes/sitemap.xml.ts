@@ -23,6 +23,12 @@ export default defineEventHandler((event) => {
       changefreq: 'daily',
       priority: '0.9'
     },
+    {
+      loc: `${baseUrl}/gallery`,
+      lastmod: new Date().toISOString(),
+      changefreq: 'weekly',
+      priority: '0.85'
+    },
     ...publishedArticles.map((art) => ({
       loc: `${baseUrl}/articles/${art.slug}`,
       lastmod: new Date(art.publishedAt).toISOString(),
