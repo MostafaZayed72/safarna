@@ -97,13 +97,24 @@ CREATE POLICY "Allow all on site_settings" ON public.site_settings FOR ALL USING
 CREATE TABLE IF NOT EXISTS public.gallery_photos (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL DEFAULT '',
-  category TEXT NOT NULL DEFAULT 'fleet' CHECK (category IN ('fleet', 'trips', 'employees', 'events')),
+  category TEXT NOT NULL DEFAULT 'fleet',
   image_data TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 7. Gallery Categories / Filters Table
+CREATE TABLE IF NOT EXISTS public.gallery_categories (
+  id TEXT PRIMARY KEY,
+  name_ar TEXT NOT NULL,
+  name_en TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 ALTER TABLE public.gallery_photos ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.gallery_categories ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Allow all on gallery_photos" ON public.gallery_photos FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all on gallery_categories" ON public.gallery_categories FOR ALL USING (true) WITH CHECK (true);
 
 -- Helpful Indexes
 CREATE INDEX IF NOT EXISTS idx_bookings_status ON public.bookings(status);

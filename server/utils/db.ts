@@ -45,10 +45,25 @@ export interface DriverRecord {
 export interface GalleryPhotoRecord {
   id: string
   title: string
-  category: 'fleet' | 'trips' | 'employees' | 'events'
+  category: string
   imageData: string
   createdAt: string
 }
+
+export interface GalleryCategoryRecord {
+  id: string
+  nameAr: string
+  nameEn: string
+  sortOrder: number
+  createdAt: string
+}
+
+export const DEFAULT_GALLERY_CATEGORIES: GalleryCategoryRecord[] = [
+  { id: 'fleet', nameAr: 'الأسطول', nameEn: 'Fleet', sortOrder: 1, createdAt: '' },
+  { id: 'employees', nameAr: 'نقل الموظفين', nameEn: 'Employee Shuttles', sortOrder: 2, createdAt: '' },
+  { id: 'trips', nameAr: 'الرحلات السياحية', nameEn: 'Tourist Trips', sortOrder: 3, createdAt: '' },
+  { id: 'events', nameAr: 'المناسبات والمؤتمرات', nameEn: 'Events & Conferences', sortOrder: 4, createdAt: '' }
+]
 
 // --- Mappers ---
 function mapBookingFromDb(row: any): BookingRecord {
@@ -512,6 +527,34 @@ export async function createGalleryPhoto(photo: GalleryPhotoRecord): Promise<Gal
   return photo
 }
 
+export async function updateGalleryPhoto(
+  id: string,
+  patch: Partial<Pick<GalleryPhotoRecord, 'title' | 'category' | 'imageData'>>
+): Promise<GalleryPhotoRecord | null> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const updateObj: Record<string, any> = {}
+    if (patch.title !== undefined) updateObj.title = patch.title
+    if (patch.category !== undefined) updateObj.category = patch.category
+    if (patch.imageData !== undefined) updateObj.image_data = patch.imageData
+
+    const { data, error } = await sb
+      .from('gallery_photos')
+      .update(updateObj)
+      .eq('id', id)
+      .select()
+      .single()
+    if (!error && data) return mapGalleryFromDb(data)
+    return null
+  }
+  const items = await readJsonFile<GalleryPhotoRecord[]>('gallery.json', [])
+  const idx = items.findIndex((p) => p.id === id)
+  if (idx === -1) return null
+  items[idx] = { ...items[idx]!, ...patch }
+  await writeJsonFile('gallery.json', items)
+  return items[idx]!
+}
+
 export async function deleteGalleryPhoto(id: string): Promise<boolean> {
   const sb = getSupabaseClient()
   if (sb) {
@@ -522,5 +565,106 @@ export async function deleteGalleryPhoto(id: string): Promise<boolean> {
   const filtered = items.filter((p) => p.id !== id)
   if (filtered.length === items.length) return false
   await writeJsonFile('gallery.json', filtered)
+  return true
+}
+
+// --- Gallery Categories ---
+export async function listGalleryCategories(): Promise<GalleryCategoryRecord[]> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { data, error } = await sb
+      .from('gallery_categories')
+      .select('*')
+      .order('sort_order', { ascending: true })
+    if (!error && data && data.length > 0) {
+      return data.map((row: any) => ({
+        id: row.id,
+        nameAr: row.name_ar,
+        nameEn: row.name_en,
+        sortOrder: Number(row.sort_order || 0),
+        createdAt: row.created_at || ''
+      }))
+    }
+  }
+  const local = await readJsonFile<GalleryCategoryRecord[]>('gallery_categories.json', [])
+  if (local.length > 0) return local.sort((a, b) => a.sortOrder - b.sortOrder)
+  return DEFAULT_GALLERY_CATEGORIES
+}
+
+export async function createGalleryCategory(cat: GalleryCategoryRecord): Promise<GalleryCategoryRecord> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { data, error } = await sb
+      .from('gallery_categories')
+      .insert({
+        id: cat.id,
+        name_ar: cat.nameAr,
+        name_en: cat.nameEn,
+        sort_order: cat.sortOrder,
+        created_at: cat.createdAt
+      })
+      .select()
+      .single()
+    if (!error && data) {
+      return {
+        id: data.id,
+        nameAr: data.name_ar,
+        nameEn: data.name_en,
+        sortOrder: Number(data.sort_order || 0),
+        createdAt: data.created_at || ''
+      }
+    }
+  }
+  const existing = await listGalleryCategories()
+  const next = [...existing, cat]
+  await writeJsonFile('gallery_categories.json', next)
+  return cat
+}
+
+export async function updateGalleryCategory(
+  id: string,
+  patch: Partial<Pick<GalleryCategoryRecord, 'nameAr' | 'nameEn' | 'sortOrder'>>
+): Promise<GalleryCategoryRecord | null> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const updateObj: Record<string, any> = {}
+    if (patch.nameAr !== undefined) updateObj.name_ar = patch.nameAr
+    if (patch.nameEn !== undefined) updateObj.name_en = patch.nameEn
+    if (patch.sortOrder !== undefined) updateObj.sort_order = patch.sortOrder
+
+    const { data, error } = await sb
+      .from('gallery_categories')
+      .update(updateObj)
+      .eq('id', id)
+      .select()
+      .single()
+    if (!error && data) {
+      return {
+        id: data.id,
+        nameAr: data.name_ar,
+        nameEn: data.name_en,
+        sortOrder: Number(data.sort_order || 0),
+        createdAt: data.created_at || ''
+      }
+    }
+  }
+  const existing = await listGalleryCategories()
+  const idx = existing.findIndex((c) => c.id === id)
+  if (idx === -1) return null
+  existing[idx] = { ...existing[idx]!, ...patch }
+  await writeJsonFile('gallery_categories.json', existing)
+  return existing[idx]!
+}
+
+export async function deleteGalleryCategory(id: string): Promise<boolean> {
+  const sb = getSupabaseClient()
+  if (sb) {
+    const { error } = await sb.from('gallery_categories').delete().eq('id', id)
+    if (!error) return true
+  }
+  const existing = await listGalleryCategories()
+  const filtered = existing.filter((c) => c.id !== id)
+  if (filtered.length === existing.length) return false
+  await writeJsonFile('gallery_categories.json', filtered)
   return true
 }

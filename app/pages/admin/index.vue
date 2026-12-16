@@ -5,7 +5,6 @@ import {
   Bus,
   CalendarCheck,
   CheckCircle2,
-  Database,
   Download,
   ExternalLink,
   Globe,
@@ -66,13 +65,12 @@ type AdminTab = 'overview' | 'bookings' | 'contracts' | 'vehicles' | 'drivers' |
 const activeTab = ref<AdminTab>('overview')
 const mobileSidebarOpen = ref(false)
 
-const supabaseConnected = ref(false)
-const cloudinaryConnected = ref(false)
 const bookings = ref<Booking[]>([])
 const contracts = ref<any[]>([])
 const vehicles = ref<any[]>([])
 const drivers = ref<any[]>([])
 const galleryPhotos = ref<any[]>([])
+const galleryCategories = ref<any[]>([])
 
 const summary = ref({
   total: 0,
@@ -129,14 +127,14 @@ const toggleLocale = async () => {
 const loadDashboard = async () => {
   isLoading.value = true
   try {
-    const [bRes, cRes, vRes, dRes, gRes, sRes, hRes, setRes] = await Promise.all([
+    const [bRes, cRes, vRes, dRes, gRes, gcRes, sRes, setRes] = await Promise.all([
       $fetch<{ bookings: Booking[] }>('/api/bookings'),
       $fetch<{ contracts: any[] }>('/api/contracts'),
       $fetch<{ vehicles: any[] }>('/api/vehicles'),
       $fetch<{ drivers: any[] }>('/api/drivers'),
       $fetch<{ photos: any[] }>('/api/gallery'),
-      $fetch<{ supabaseConnected: boolean; summary: typeof summary.value }>('/api/stats/summary'),
-      $fetch<{ supabaseConnected: boolean; cloudinaryConnected: boolean }>('/api/health'),
+      $fetch<{ categories: any[] }>('/api/gallery/categories'),
+      $fetch<{ summary: typeof summary.value }>('/api/stats/summary'),
       $fetch<{ settings: typeof settingsForm }>('/api/settings')
     ])
     bookings.value = bRes.bookings || []
@@ -144,8 +142,7 @@ const loadDashboard = async () => {
     vehicles.value = vRes.vehicles || []
     drivers.value = dRes.drivers || []
     galleryPhotos.value = gRes.photos || []
-    supabaseConnected.value = Boolean(sRes.supabaseConnected)
-    cloudinaryConnected.value = Boolean(hRes.cloudinaryConnected)
+    galleryCategories.value = gcRes.categories || []
     if (sRes.summary) summary.value = sRes.summary
     if (setRes.settings) Object.assign(settingsForm, setRes.settings)
   } catch (err) {
@@ -418,18 +415,6 @@ const whatsAppCustomerUrl = (b: Booking) => {
 
         <!-- Sidebar Footer -->
         <div class="space-y-3 border-t border-slate-200 p-4 dark:border-slate-800">
-          <div
-            :class="[
-              'flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold',
-              supabaseConnected
-                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-            ]"
-          >
-            <Database class="h-4 w-4 shrink-0" />
-            <span>{{ supabaseConnected ? t('admin.supabaseLive') : t('admin.localFallback') }}</span>
-          </div>
-
           <button
             v-if="!isInstalled"
             type="button"
@@ -672,12 +657,13 @@ const whatsAppCustomerUrl = (b: Booking) => {
           <AdminGallery
             v-else-if="activeTab === 'gallery'"
             :photos="galleryPhotos"
+            :categories="galleryCategories"
             @refresh="loadDashboard"
           />
 
-          <!-- 7. Settings & Supabase -->
-          <div v-else-if="activeTab === 'settings'" class="grid gap-6 lg:grid-cols-12">
-            <div class="glass-card-3d rounded-3xl p-6 sm:p-8 lg:col-span-7">
+          <!-- 7. Settings -->
+          <div v-else-if="activeTab === 'settings'" class="max-w-2xl">
+            <div class="glass-card-3d rounded-3xl p-6 sm:p-8">
               <h2 class="text-xl font-black text-navy-900 dark:text-white">{{ t('admin.settings') }}</h2>
               <div class="mt-6 space-y-4">
                 <div>
@@ -725,39 +711,6 @@ const whatsAppCustomerUrl = (b: Booking) => {
                     <span>{{ t('admin.testEmail') }}</span>
                   </button>
                 </div>
-              </div>
-            </div>
-
-            <!-- Supabase Setup Card -->
-            <div class="glass-card-3d rounded-3xl p-6 sm:p-8 lg:col-span-5">
-              <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500">
-                  <Database class="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 class="text-lg font-black text-navy-900 dark:text-white">Supabase</h3>
-                  <p class="text-xs font-bold" :class="supabaseConnected ? 'text-emerald-500' : 'text-amber-500'">
-                    {{ supabaseConnected ? t('admin.supabaseLive') : t('admin.localFallback') }}
-                  </p>
-                </div>
-              </div>
-              <p class="mt-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {{ locale === 'ar'
-                  ? 'لربط قاعدة البيانات بشكل دائم، قم بتشغيل ملف supabase_schema.sql في مشروع سوبابيس الخاص بك، ثم أضف المتغيرات التالية في ملف .env وفي إعدادات فيرسل:'
-                  : 'To connect permanently, run supabase_schema.sql in your Supabase SQL Editor and set these variables in .env and Vercel:' }}
-              </p>
-              <pre class="mt-4 overflow-x-auto rounded-2xl bg-navy-950 p-4 text-xs text-emerald-400" dir="ltr">SUPABASE_URL=...
-SUPABASE_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...
-
-CLOUDINARY_CLOUD_NAME=...
-CLOUDINARY_API_KEY=...
-CLOUDINARY_API_SECRET=...</pre>
-              <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold dark:border-slate-800">
-                <span>Cloudinary (معرض الصور)</span>
-                <span :class="cloudinaryConnected ? 'text-emerald-500' : 'text-amber-500'">
-                  {{ cloudinaryConnected ? (locale === 'ar' ? 'متصل' : 'Connected') : (locale === 'ar' ? 'غير مضبوط' : 'Not Configured') }}
-                </span>
               </div>
             </div>
           </div>

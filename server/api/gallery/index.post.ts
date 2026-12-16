@@ -1,12 +1,10 @@
-import { createGalleryPhoto, type GalleryPhotoRecord } from '../../utils/db'
+import { createGalleryPhoto, listGalleryPhotos } from '../../utils/db'
 import { isCloudinaryConfigured, uploadToCloudinary } from '../../utils/cloudinary'
-
-const VALID_CATEGORIES = ['fleet', 'trips', 'employees', 'events'] as const
 
 export default defineEventHandler(async (event) => {
   const body = await readBody<{
     title?: string
-    category?: GalleryPhotoRecord['category']
+    category?: string
     imageData?: string
   }>(event)
 
@@ -14,24 +12,23 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'يرجى اختيار صورة أو إدخال رابطها' })
   }
 
-  const category = body.category && VALID_CATEGORIES.includes(body.category) ? body.category : 'fleet'
+  const category = body.category?.trim() || 'fleet'
   let finalImageUrl = body.imageData.trim()
 
-  if (isCloudinaryConfigured() && !finalImageUrl.includes('res.cloudinary.com')) {
+  if (isCloudinaryConfigured() && !finalImageUrl.includes('res.cloudinary.com') && finalImageUrl.startsWith('data:image/')) {
     const uploadedUrl = await uploadToCloudinary(finalImageUrl, 'safarna/gallery')
     if (uploadedUrl) {
       finalImageUrl = uploadedUrl
     }
   }
 
-  const record: GalleryPhotoRecord = {
+  const photo = await createGalleryPhoto({
     id: `IMG-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
     title: body.title?.trim() || '',
     category,
     imageData: finalImageUrl,
     createdAt: new Date().toISOString()
-  }
+  })
 
-  const photo = await createGalleryPhoto(record)
   return { success: true, photo, cloudinaryUsed: isCloudinaryConfigured() }
 })

@@ -4,19 +4,27 @@ import { ChevronLeft, ChevronRight, ImageIcon, Sparkles, X } from 'lucide-vue-ne
 interface GalleryPhoto {
   id: string
   title: string
-  category: 'fleet' | 'trips' | 'employees' | 'events'
+  category: string
   imageData: string
   createdAt: string
 }
 
-const { t } = useI18n()
+interface GalleryCategory {
+  id: string
+  nameAr: string
+  nameEn: string
+  sortOrder: number
+}
+
+const { t, locale } = useI18n()
 
 useHead({
   title: () => `${t('nav.gallery')} | ${t('brand.fullName')}`
 })
 
-const activeCategory = ref<'all' | 'fleet' | 'trips' | 'employees' | 'events'>('all')
+const activeCategory = ref<string>('all')
 const photos = ref<GalleryPhoto[]>([])
+const categories = ref<GalleryCategory[]>([])
 const isLoading = ref(true)
 const lightboxIdx = ref<number | null>(null)
 
@@ -29,8 +37,12 @@ const defaultShowcase: GalleryPhoto[] = [
 
 onMounted(async () => {
   try {
-    const res = await $fetch<{ photos: GalleryPhoto[] }>('/api/gallery')
-    photos.value = res.photos || []
+    const [pRes, cRes] = await Promise.all([
+      $fetch<{ photos: GalleryPhoto[] }>('/api/gallery'),
+      $fetch<{ categories: GalleryCategory[] }>('/api/gallery/categories')
+    ])
+    photos.value = pRes.photos || []
+    categories.value = cRes.categories || []
   } catch {
     photos.value = []
   } finally {
@@ -38,19 +50,17 @@ onMounted(async () => {
   }
 })
 
+const getCategoryLabel = (catId: string) => {
+  const found = categories.value.find((c) => c.id === catId)
+  if (!found) return catId
+  return locale.value === 'ar' ? found.nameAr : found.nameEn
+}
+
 const displayPhotos = computed(() => {
   const source = photos.value.length > 0 ? photos.value : defaultShowcase
   if (activeCategory.value === 'all') return source
   return source.filter((p) => p.category === activeCategory.value)
 })
-
-const categories = computed(() => [
-  { id: 'all' as const, label: t('gallery.all') },
-  { id: 'fleet' as const, label: t('gallery.categories.fleet') },
-  { id: 'employees' as const, label: t('gallery.categories.employees') },
-  { id: 'trips' as const, label: t('gallery.categories.trips') },
-  { id: 'events' as const, label: t('gallery.categories.events') }
-])
 
 const openLightbox = (idx: number) => {
   lightboxIdx.value = idx
@@ -87,8 +97,21 @@ const prevPhoto = () => {
           </p>
         </div>
 
-        <!-- Category Filters -->
+        <!-- Dynamic Category Filters -->
         <div class="mt-10 flex flex-wrap justify-center gap-2.5" data-aos="fade-up" data-aos-delay="100">
+          <button
+            type="button"
+            :class="[
+              'rounded-full px-5 py-2.5 text-xs font-extrabold transition-all',
+              activeCategory === 'all'
+                ? 'gold-btn'
+                : 'border border-slate-300 bg-white text-navy-800 hover:border-gold-400 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-300'
+            ]"
+            @click="activeCategory = 'all'"
+          >
+            {{ t('gallery.all') }}
+          </button>
+
           <button
             v-for="cat in categories"
             :key="cat.id"
@@ -101,7 +124,7 @@ const prevPhoto = () => {
             ]"
             @click="activeCategory = cat.id"
           >
-            {{ cat.label }}
+            {{ locale === 'ar' ? cat.nameAr : cat.nameEn }}
           </button>
         </div>
 
@@ -131,10 +154,10 @@ const prevPhoto = () => {
             </div>
             <div class="flex items-center justify-between p-4">
               <p class="truncate text-sm font-extrabold text-navy-900 dark:text-white">
-                {{ photo.title || t(`gallery.categories.${photo.category}`) }}
+                {{ photo.title || getCategoryLabel(photo.category) }}
               </p>
               <span class="shrink-0 rounded-full bg-gold-500/15 px-3 py-1 text-[11px] font-bold text-gold-600 dark:text-gold-300">
-                {{ t(`gallery.categories.${photo.category}`) }}
+                {{ getCategoryLabel(photo.category) }}
               </span>
             </div>
           </div>
