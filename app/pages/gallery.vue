@@ -124,6 +124,8 @@ const prevPhoto = () => {
               <img
                 :src="photo.imageData"
                 :alt="photo.title || t('nav.gallery')"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             </div>

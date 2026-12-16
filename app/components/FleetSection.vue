@@ -86,6 +86,8 @@ const handleSelect = (id: VehicleId) => {
               <img
                 :src="v.image"
                 :alt="t(`fleet.vehicles.${v.id}.name`)"
+                loading="lazy"
+                decoding="async"
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div :class="['absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent', v.accent]" />

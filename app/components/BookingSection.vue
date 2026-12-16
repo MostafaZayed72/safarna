@@ -194,6 +194,8 @@ const resetForm = () => {
                   <img
                     :src="v.image"
                     :alt="t(`fleet.vehicles.${v.id}.name`)"
+                    loading="lazy"
+                    decoding="async"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
