@@ -67,6 +67,7 @@ const activeTab = ref<AdminTab>('overview')
 const mobileSidebarOpen = ref(false)
 
 const supabaseConnected = ref(false)
+const cloudinaryConnected = ref(false)
 const bookings = ref<Booking[]>([])
 const contracts = ref<any[]>([])
 const vehicles = ref<any[]>([])
@@ -128,13 +129,14 @@ const toggleLocale = async () => {
 const loadDashboard = async () => {
   isLoading.value = true
   try {
-    const [bRes, cRes, vRes, dRes, gRes, sRes, setRes] = await Promise.all([
+    const [bRes, cRes, vRes, dRes, gRes, sRes, hRes, setRes] = await Promise.all([
       $fetch<{ bookings: Booking[] }>('/api/bookings'),
       $fetch<{ contracts: any[] }>('/api/contracts'),
       $fetch<{ vehicles: any[] }>('/api/vehicles'),
       $fetch<{ drivers: any[] }>('/api/drivers'),
       $fetch<{ photos: any[] }>('/api/gallery'),
       $fetch<{ supabaseConnected: boolean; summary: typeof summary.value }>('/api/stats/summary'),
+      $fetch<{ supabaseConnected: boolean; cloudinaryConnected: boolean }>('/api/health'),
       $fetch<{ settings: typeof settingsForm }>('/api/settings')
     ])
     bookings.value = bRes.bookings || []
@@ -143,6 +145,7 @@ const loadDashboard = async () => {
     drivers.value = dRes.drivers || []
     galleryPhotos.value = gRes.photos || []
     supabaseConnected.value = Boolean(sRes.supabaseConnected)
+    cloudinaryConnected.value = Boolean(hRes.cloudinaryConnected)
     if (sRes.summary) summary.value = sRes.summary
     if (setRes.settings) Object.assign(settingsForm, setRes.settings)
   } catch (err) {
@@ -745,7 +748,17 @@ const whatsAppCustomerUrl = (b: Booking) => {
               </p>
               <pre class="mt-4 overflow-x-auto rounded-2xl bg-navy-950 p-4 text-xs text-emerald-400" dir="ltr">SUPABASE_URL=...
 SUPABASE_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...</pre>
+SUPABASE_SERVICE_ROLE_KEY=...
+
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...</pre>
+              <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold dark:border-slate-800">
+                <span>Cloudinary (معرض الصور)</span>
+                <span :class="cloudinaryConnected ? 'text-emerald-500' : 'text-amber-500'">
+                  {{ cloudinaryConnected ? (locale === 'ar' ? 'متصل' : 'Connected') : (locale === 'ar' ? 'غير مضبوط' : 'Not Configured') }}
+                </span>
+              </div>
             </div>
           </div>
         </main>
