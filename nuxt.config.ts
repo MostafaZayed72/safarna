@@ -42,6 +42,8 @@ export default defineNuxtConfig({
     cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET || '',
     adminUsername: process.env.ADMIN_USERNAME || 'admin',
     adminPassword: process.env.ADMIN_PASSWORD || 'safarna2026',
+    admin2Username: process.env.ADMIN2_USERNAME || 'admin2',
+    admin2Password: process.env.ADMIN2_PASSWORD || 'admin2123456',
     smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
     smtpPort: Number(process.env.SMTP_PORT || 587),
     smtpSecure: process.env.SMTP_SECURE === 'true',

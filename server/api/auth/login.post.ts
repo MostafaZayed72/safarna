@@ -6,12 +6,21 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'يرجى إدخال اسم المستخدم وكلمة المرور' })
   }
 
-  if (body.username === config.adminUsername && body.password === config.adminPassword) {
-    const token = Buffer.from(`${body.username}:${Date.now()}:safarna-auth`).toString('base64')
+  const validAdmins = [
+    { username: config.adminUsername, password: config.adminPassword },
+    { username: config.admin2Username, password: config.admin2Password }
+  ].filter((a) => Boolean(a.username && a.password))
+
+  const matched = validAdmins.find(
+    (a) => a.username === body.username && a.password === body.password
+  )
+
+  if (matched) {
+    const token = Buffer.from(`${matched.username}:${Date.now()}:safarna-auth`).toString('base64')
     return {
       success: true,
       token,
-      user: { username: body.username, role: 'admin' }
+      user: { username: matched.username, role: 'admin' }
     }
   }
 
