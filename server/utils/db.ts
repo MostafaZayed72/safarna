@@ -527,6 +527,13 @@ export async function createGalleryPhoto(photo: GalleryPhotoRecord): Promise<Gal
   return photo
 }
 
+export async function isGallerySupabaseReady(): Promise<boolean> {
+  const sb = getSupabaseClient()
+  if (!sb) return false
+  const { error } = await sb.from('gallery_photos').select('id').limit(1)
+  return !error
+}
+
 export async function updateGalleryPhoto(
   id: string,
   patch: Partial<Pick<GalleryPhotoRecord, 'title' | 'category' | 'imageData'>>
@@ -545,7 +552,7 @@ export async function updateGalleryPhoto(
       .select()
       .single()
     if (!error && data) return mapGalleryFromDb(data)
-    return null
+    if (!error && !data) return null
   }
   const items = await readJsonFile<GalleryPhotoRecord[]>('gallery.json', [])
   const idx = items.findIndex((p) => p.id === id)
@@ -559,7 +566,7 @@ export async function deleteGalleryPhoto(id: string): Promise<boolean> {
   const sb = getSupabaseClient()
   if (sb) {
     const { error } = await sb.from('gallery_photos').delete().eq('id', id)
-    return !error
+    if (!error) return true
   }
   const items = await readJsonFile<GalleryPhotoRecord[]>('gallery.json', [])
   const filtered = items.filter((p) => p.id !== id)

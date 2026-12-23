@@ -71,6 +71,7 @@ const vehicles = ref<any[]>([])
 const drivers = ref<any[]>([])
 const galleryPhotos = ref<any[]>([])
 const galleryCategories = ref<any[]>([])
+const gallerySupabaseReady = ref(true)
 
 const summary = ref({
   total: 0,
@@ -658,6 +659,7 @@ const whatsAppCustomerUrl = (b: Booking) => {
             v-else-if="activeTab === 'gallery'"
             :photos="galleryPhotos"
             :categories="galleryCategories"
+            :supabase-ready="gallerySupabaseReady"
             @refresh="loadDashboard"
           />
 
