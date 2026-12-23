@@ -494,5 +494,386 @@ export const ARTICLES: ArticleRecord[] = [
         }
       }
     ]
+  },
+  {
+    id: 'art-04',
+    slug: 'intercity-travel-booking-egypt-vip-guide',
+    category: 'vip',
+    categoryLabel: {
+      ar: 'السفر بين المحافظات',
+      en: 'Intercity Travel'
+    },
+    title: {
+      ar: 'حجز رحلات بين المحافظات في مصر بأمان ورفاهية: من القاهرة للإسكندرية وشرم الشيخ',
+      en: 'Booking Safe & Luxury Intercity Trips in Egypt: From Cairo to Alexandria & Sharm El-Sheikh'
+    },
+    excerpt: {
+      ar: 'دليلك العملي لحجز رحلات خاصة بين جميع محافظات مصر الـ 27 بأسطول مكيف ومجهز، مع مقارنة طرق الحجز الفوري واختيار المركبة الأنسب للمسافات الطويلة.',
+      en: 'Your practical guide to booking private intercity trips across all 27 Egyptian governorates with modern air-conditioned vehicles and instant online booking.'
+    },
+    seoTitle: {
+      ar: 'حجز رحلات بين المحافظات في مصر | سفرنا للنقل السياحي VIP',
+      en: 'Intercity Travel Booking in Egypt | Safarna VIP Transportation'
+    },
+    seoDescription: {
+      ar: 'احجز رحلات بين المحافظات في مصر بسهولة مع سفرنا: ملاكي لاموزين، هاي إيس، كوستر وأتوبيس 50 راكب من القاهرة إلى الإسكندرية، الساحل الشمالي، شرم الشيخ والغردقة.',
+      en: 'Book private intercity rides across Egypt with Safarna: executive limousines, Toyota HiAce, Coaster, and 50-seat coaches from Cairo to Alexandria, North Coast, Sharm, and Hurghada.'
+    },
+    keywords: {
+      ar: ['حجز رحلات بين المحافظات', 'حجز أتوبيس خاص', 'السفر بين المحافظات مصر', 'شركة نقل سياحي', 'حجز سيارة بالسائق', 'رحلات القاهرة الإسكندرية'],
+      en: ['intercity travel Egypt', 'private bus booking Egypt', 'Cairo to Alexandria private car', 'Safarna booking']
+    },
+    image: '/images/fleet/limousine.jpg',
+    imageAlt: {
+      ar: 'سيارة ليموزين فاخرة من أسطول سفرنا لرحلات السفر بين المحافظات',
+      en: 'Safarna executive limousine ready for intercity travel in Egypt'
+    },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 5,
+    publishedAt: '2026-12-24T15:00:00+02:00',
+    sections: [
+      {
+        id: 'why-private-intercity',
+        heading: { ar: 'لماذا يفضل المسافرون الحجز الخاص بين المحافظات؟', en: 'Why Travelers Prefer Private Intercity Transfers' },
+        paragraphs: {
+          ar: [
+            'السفر بين المحافظات في مصر مثل القاهرة، الإسكندرية، الساحل الشمالي، شرم الشيخ، والغردقة يحتاج إلى وسيلة مواصلات تجمع بين الأمان والخصوصية والالتزام التام بالمواعيد.',
+            'مع شركة سفرنا للنقل السياحي، يمكنك اختيار نقطة الانطلاق من أمام منزلك أو مقر عملك والوصول مباشرة إلى وجهتك في أي محافظة من محافظات مصر الـ 27 دون انتظار أو تغيير مواصلات.'
+          ],
+          en: [
+            'Traveling between Egyptian governorates such as Cairo, Alexandria, North Coast, Sharm El-Sheikh, and Hurghada requires safe, private, and punctual transportation.',
+            'With Safarna Transportation, you get door-to-door service across all 27 governorates without delays or transfers.'
+          ]
+        },
+        bullets: {
+          ar: ['انطلاق من الباب للباب في الميعاد المحدد', 'أسطول مكيف بالكامل ومجهز للمسافات الطويلة', 'كباتن محترفون على دراية تامة بالطرق السريعة'],
+          en: ['Door-to-door pickup on schedule', 'Fully air-conditioned highway fleet', 'Experienced highway captains']
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل تغطي سفرنا جميع محافظات مصر الـ 27؟', en: 'Does Safarna cover all 27 Egyptian governorates?' },
+        answer: { ar: 'نعم، نغطي كافة محافظات الجمهورية ذهاباً فقط أو ذهاباً وعودة على مدار 24 ساعة.', en: 'Yes, we operate 24/7 across all 27 governorates for one-way and round-trip bookings.' }
+      }
+    ]
+  },
+  {
+    id: 'art-05',
+    slug: 'corporate-employee-shuttle-new-cairo-new-capital',
+    category: 'corporate',
+    categoryLabel: { ar: 'نقل الموظفين والشركات', en: 'Corporate Shuttles' },
+    title: { ar: 'تعاقدات نقل موظفي البنوك والشركات في القاهرة الجديدة والعاصمة الإدارية', en: 'Employee Shuttle Contracts for Banks & Corporates in New Cairo & New Capital' },
+    excerpt: { ar: 'كيف تصمم شبكة خطوط سير احترافية لموظفي الشركات والبنوك في التجمع الخامس والعاصمة الإدارية الجديدة بأقل تكلفة تشغيلية وأعلى رضا للموظفين.', en: 'How to design reliable employee shuttle routes for banks and corporations in New Cairo and the New Administrative Capital.' },
+    seoTitle: { ar: 'نقل موظفين التجمع الخامس والعاصمة الإدارية | تعاقدات شركات - سفرنا', en: 'Employee Shuttle New Cairo & New Capital | Corporate Contracts - Safarna' },
+    seoDescription: { ar: 'حلول نقل موظفي الشركات والبنوك في القاهرة الجديدة والعاصمة الإدارية الجديدة. خطوط سير منتظمة، باصات مكيفة، والتزام تام بمواعيد العمل مع سفرنا.', en: 'Dedicated corporate employee shuttle solutions in New Cairo and the New Capital with fixed routes and punctual schedules.' },
+    keywords: { ar: ['نقل موظفين العاصمة الإدارية', 'نقل موظفين التجمع الخامس', 'تعاقدات نقل شركات', 'خط سير موظفين', 'شركة نقل موظفين مصر'], en: ['New Capital employee shuttle', 'New Cairo corporate transport', 'staff shuttle Egypt'] },
+    image: '/images/articles/employee-shuttle-contracts-egypt.jpg',
+    imageAlt: { ar: 'باصات سفرنا لنقل موظفي الشركات والبنوك في القاهرة الجديدة', en: 'Safarna corporate shuttle fleet in New Cairo' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 6,
+    publishedAt: '2026-12-26T17:00:00+02:00',
+    sections: [
+      {
+        id: 'new-capital-commute',
+        heading: { ar: 'تحديات الوصول للعاصمة الإدارية والقاهرة الجديدة', en: 'Solving the New Capital & New Cairo Commute' },
+        paragraphs: {
+          ar: [
+            'مع انتقال المقار الرئيسية للبنوك والشركات الكبرى إلى التجمع الخامس والعاصمة الإدارية الجديدة، أصبح توفير خط نقل موظفين منظم ميزة تنافسية أساسية للحفاظ على الكفاءات.',
+            'توفر سفرنا دراسة كاملة لمناطق سكن الموظفين وتوزيع خطوط السير بدقة عبر سيارات هاي إيس وكوستر وأتوبيسات 50 راكب.'
+          ],
+          en: [
+            'As major banks and headquarters relocate to New Cairo and the New Administrative Capital, structured employee shuttles have become essential for staff retention.',
+            'Safarna designs optimized pickup routes using HiAce vans, Coasters, and 50-seat coaches.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل يمكن تعديل نقاط التجمع بعد بدء التعاقد؟', en: 'Can pickup points be adjusted after the contract starts?' },
+        answer: { ar: 'نعم، نراجع خطوط السير دورياً مع إدارة الموارد البشرية لتعديل أو إضافة نقاط التجمع حسب احتياج الشركة.', en: 'Yes, we regularly coordinate with HR teams to update pickup stops as needed.' }
+      }
+    ]
+  },
+  {
+    id: 'art-06',
+    slug: 'toyota-hiace-family-coastal-trips-egypt',
+    category: 'fleet',
+    categoryLabel: { ar: 'الأسطول والرحلات السياحية', en: 'Fleet & Tourism' },
+    title: { ar: 'تأجير تويوتا هاي إيس بالسائق للرحلات العائلية والمصايف في مصر', en: 'Renting Toyota HiAce with Driver for Family & Coastal Trips in Egypt' },
+    excerpt: { ar: 'لماذا تعد تويوتا هاي إيس سقف عالٍ (13-14 راكب) الخيار رقم واحد للعائلات والمجموعات الصغيرة في رحلات الساحل الشمالي والإسكندرية والعين السخنة.', en: 'Why the high-roof Toyota HiAce (13-14 seats) is the #1 choice for family vacations and coastal getaways across Egypt.' },
+    seoTitle: { ar: 'تأجير هاي إيس بالسائق في مصر | رحلات عائلية وسياحية - سفرنا', en: 'Toyota HiAce Rental with Driver in Egypt | Family Trips - Safarna' },
+    seoDescription: { ar: 'احجز تويوتا هاي إيس حديثة بالسائق للرحلات العائلية والمصايف في مصر. سقف عالٍ، تكييف قوي، ومساحة حقائب واسعة مع شركة سفرنا.', en: 'Book a modern high-roof Toyota HiAce with a professional driver for family and coastal trips across Egypt.' },
+    keywords: { ar: ['تأجير هاي إيس بالسائق', 'ايجار ميكروباص سياحي', 'رحلات عائلية الساحل الشمالي', 'حجز فان عائلي مصر', 'أسعار تأجير هاي إيس'], en: ['Toyota HiAce rental Egypt', 'family van with driver Cairo', 'North Coast van transfer'] },
+    image: '/images/fleet/hiace.jpg',
+    imageAlt: { ar: 'سيارة تويوتا هاي إيس سياحية من أسطول سفرنا على الطريق الساحلي', en: 'Safarna Toyota HiAce tourist van on an Egyptian coastal highway' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 5,
+    publishedAt: '2026-12-29T15:00:00+02:00',
+    sections: [
+      {
+        id: 'hiace-benefits',
+        heading: { ar: 'مواصفات الراحة والأمان في هاي إيس سفرنا', en: 'Comfort & Safety Features in Safarna HiAce' },
+        paragraphs: {
+          ar: [
+            'تجمع تويوتا هاي إيس سقف عالٍ بين سهولة الحركة داخل المدن والراحة الفائقة على الطرق السريعة، وتتسع حتى 14 راكباً مع مساحة ممتازة للحقائب.',
+            'جميع سيارات الهاي إيس في سفرنا مجهزة بتكييف أمامي وخلفي قوي جداً ومقاعد مريحة تناسب رحلات الساحل الشمالي والعين السخنة ومطروح.'
+          ],
+          en: [
+            'The high-roof Toyota HiAce combines city maneuverability with highway comfort for up to 14 passengers plus luggage.',
+            'Every Safarna HiAce includes dual-zone AC and ergonomic seating ideal for coastal vacations.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'كم عدد الحقائب التي تتسع لها الهاي إيس؟', en: 'How much luggage fits in a Toyota HiAce?' },
+        answer: { ar: 'تتسع لنحو 12 إلى 14 حقيبة متوسطة الحجم بفضل السقف العالي والمساحة الخلفية الواسعة.', en: 'It comfortably accommodates 12 to 14 medium-sized suitcases.' }
+      }
+    ]
+  },
+  {
+    id: 'art-07',
+    slug: 'winter-new-year-trips-sharm-hurghada-luxor-aswan',
+    category: 'vip',
+    categoryLabel: { ar: 'الرحلات السياحية', en: 'Tourist Trips' },
+    title: { ar: 'رحلات الشتاء ورأس السنة إلى شرم الشيخ والغردقة والأقصر وأسوان بأفضل سعر', en: 'Winter & New Year Trips to Sharm El-Sheikh, Hurghada, Luxor & Aswan' },
+    excerpt: { ar: 'خطط لرحلتك الشتوية القادمة إلى أجمل الوجهات السياحية في مصر واحجز سيارتك الخاصة أو أتوبيس الرحلات مبكراً مع ضمان السعر والالتزام بالمواعيد.', en: 'Plan your winter getaway to Egypt’s top Red Sea and Upper Egypt destinations with guaranteed pricing and punctual fleet.' },
+    seoTitle: { ar: 'حجز رحلات شرم الشيخ والغردقة والأقصر | سفرنا للنقل السياحي', en: 'Sharm El-Sheikh, Hurghada & Luxor Transport Booking | Safarna' },
+    seoDescription: { ar: 'احجز وسيلة مواصلات خاصة لرحلات شرم الشيخ والغردقة والأقصر وأسوان في الشتاء ورأس السنة مع سفرنا. لاموزين، هاي إيس، كوستر وباص 50 راكب.', en: 'Book private winter and New Year transfers to Sharm El-Sheikh, Hurghada, Luxor, and Aswan with Safarna.' },
+    keywords: { ar: ['حجز رحلات شرم الشيخ', 'حجز رحلات الغردقة', 'حجز أتوبيس رحلات سياحية', 'رحلات الأقصر وأسوان', 'نقل سياحي VIP'], en: ['Sharm El-Sheikh private transfer', 'Hurghada bus booking', 'Luxor Aswan tourist transport'] },
+    image: '/images/articles/tourist-buses-vans-egypt.jpg',
+    imageAlt: { ar: 'رحلات سفرنا السياحية إلى شرم الشيخ والغردقة والأقصر وأسوان', en: 'Safarna tourist coaches and vans for Red Sea and Upper Egypt tours' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 5,
+    publishedAt: '2026-12-31T17:00:00+02:00',
+    sections: [
+      {
+        id: 'winter-destinations',
+        heading: { ar: 'أبرز الوجهات الشتوية واختيار المركبة المناسبة', en: 'Top Winter Destinations & Fleet Matching' },
+        paragraphs: {
+          ar: [
+            'يعتبر موسم الشتاء ورأس السنة ذروة السياحة الداخلية إلى شرم الشيخ والغردقة والأقصر وأسوان، ويفضل الحجز المسبق لتأمين أفضل السيارات والأسعار.',
+            'سواء كنتم عائلة صغيرة في سيارة لاموزين أو فوجاً سياحياً في أتوبيس 50 راكب، توفر سفرنا رحلات مباشرة ومريحة مع سائقين ذوي خبرة بطرق البحر الأحمر والصعيد.'
+          ],
+          en: [
+            'Winter and New Year are peak seasons for Sharm El-Sheikh, Hurghada, Luxor, and Aswan. Early booking guarantees availability and optimal rates.',
+            'Whether for a family limousine or a 50-passenger tour coach, Safarna provides direct, safe highway travel.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل متاح حجز رحلة ذهاب وعودة مع بقاء السيارة في شرم الشيخ أو الغردقة؟', en: 'Can we book a round trip with the vehicle staying at the destination?' },
+        answer: { ar: 'نعم، نوفر خيار الانتظار والتنقلات الداخلية طوال مدة الرحلة أو التوصيل ذهاباً وعودة فقط حسب رغبتك.', en: 'Yes, you can book full stay-with-driver packages or point-to-point round trips.' }
+      }
+    ]
+  },
+  {
+    id: 'art-08',
+    slug: 'toyota-coaster-28-seats-university-conferences',
+    category: 'fleet',
+    categoryLabel: { ar: 'الأسطول والرحلات', en: 'Fleet & Tours' },
+    title: { ar: 'دليل حجز تويوتا كوستر 28 راكب لرحلات الجامعات والمدارس والمؤتمرات', en: 'Booking Toyota Coaster (28 Seats) for Universities, Schools & Conferences' },
+    excerpt: { ar: 'تعرف على مميزات ميني باص تويوتا كوستر 24-28 راكب لرحلات طلاب الجامعات، المدارس الدولية، والمؤتمرات والشركات المتوسطة.', en: 'Explore the benefits of the 24-28 passenger Toyota Coaster minibus for university trips, schools, and corporate conferences.' },
+    seoTitle: { ar: 'تأجير كوستر 28 راكب بالسائق في مصر | رحلات جامعات ومؤتمرات - سفرنا', en: 'Toyota Coaster 28-Seat Rental Egypt | Universities & Events - Safarna' },
+    seoDescription: { ar: 'احجز ميني باص تويوتا كوستر 28 راكب مكيف بالسائق لرحلات الجامعات والمدارس والمؤتمرات في مصر عبر شركة سفرنا.', en: 'Rent an air-conditioned 28-seat Toyota Coaster with captain for university tours and conferences in Egypt.' },
+    keywords: { ar: ['تأجير كوستر بالسائق', 'حجز ميني باص 28 راكب', 'نقل رحلات جامعات ومدارس', 'إيجار كوستر للمؤتمرات', 'أتوبيس رحلات مكيف'], en: ['Toyota Coaster rental Egypt', '28 seat minibus Cairo', 'conference shuttle bus Egypt'] },
+    image: '/images/fleet/coaster.jpg',
+    imageAlt: { ar: 'ميني باص تويوتا كوستر السياحي من أسطول شركة سفرنا', en: 'Safarna Toyota Coaster 28-passenger tourist minibus' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 4,
+    publishedAt: '2027-01-03T15:00:00+02:00',
+    sections: [
+      {
+        id: 'coaster-advantages',
+        heading: { ar: 'متى تختار الكوستر بدلاً من الأتوبيس الكبير؟', en: 'When to Choose Coaster Over a Full-Size Coach' },
+        paragraphs: {
+          ar: [
+            'عندما يتراوح عدد الركاب بين 16 و28 راكباً، يكون تأجير تويوتا كوستر الحل الأكثر اقتصادية وراحة مقارنة باستئجار سيارتين هاي إيس أو أتوبيس 50 راكب غير ممتلئ.',
+            'يتميز الكوستر بمقاعد طيران مريحة، ستائر بانورامية، شاشات عرض، وتكييف قوي جداً يناسب رحلات اليوم الواحد والمؤتمرات.'
+          ],
+          en: [
+            'For groups of 16 to 28 passengers, the Toyota Coaster is more economical and comfortable than two vans or a half-empty 50-seat coach.',
+            'It features reclining seats, panoramic curtains, HD entertainment, and powerful AC.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل يتوفر في الكوستر ميكروفون للمرشد السياحي أو مشرف الرحلة؟', en: 'Does the Coaster include a microphone for tour guides or supervisors?' },
+        answer: { ar: 'نعم، تتوفر أنظمة صوت وميكروفون في سيارات الكوستر لخدمة المرشدين والمشرفين في رحلات الجامعات والأفواج.', en: 'Yes, onboard PA audio systems and microphones are available for guides and trip coordinators.' }
+      }
+    ]
+  },
+  {
+    id: 'art-09',
+    slug: '50-passenger-vip-coach-rental-tours-events',
+    category: 'fleet',
+    categoryLabel: { ar: 'الأتوبيسات السياحية', en: 'VIP Coaches' },
+    title: { ar: 'تأجير أتوبيس 50 راكب للوفود السياحية والمؤتمرات والرحلات الجماعية الكبرى', en: '50-Passenger VIP Coach Rental for Tour Delegations & Large Events' },
+    excerpt: { ar: 'مواصفات الأمان والرفاهية في أتوبيسات سفرنا السياحية 50 راكب لخدمة الأفواج السياحية، المعارض الدولية، ونقل الموظفين بأعداد كبيرة.', en: 'Safety and luxury standards in Safarna’s 50-passenger VIP tour coaches for delegations, expos, and large corporate groups.' },
+    seoTitle: { ar: 'تأجير أتوبيس 50 راكب VIP في مصر | حجز باص سياحي - سفرنا', en: '50-Passenger VIP Coach Rental in Egypt | Tour Bus - Safarna' },
+    seoDescription: { ar: 'احجز أتوبيس سياحي 50 راكب من أحدث الموديلات للأفواج السياحية والمؤتمرات ونقل العاملين في مصر مع شركة سفرنا.', en: 'Rent a latest-model 50-passenger VIP tour coach for delegations, events, and large group travel in Egypt.' },
+    keywords: { ar: ['تأجير أتوبيس 50 راكب', 'حجز باص سياحي كبير', 'أتوبيس رحلات VIP', 'نقل أفواج سياحية مصر', 'إيجار أتوبيسات سياحية'], en: ['50 passenger bus rental Egypt', 'VIP tour coach Cairo', 'large group bus hire Egypt'] },
+    image: '/images/fleet/coach50.jpg',
+    imageAlt: { ar: 'أتوبيس 50 راكب فاخر من أسطول شركة سفرنا للنقل السياحي', en: 'Safarna 50-passenger VIP luxury tour coach' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 5,
+    publishedAt: '2027-01-05T17:00:00+02:00',
+    sections: [
+      {
+        id: 'coach50-specs',
+        heading: { ar: 'تجهيزات الأتوبيس السياحي 50 راكب للمسافات الطويلة', en: 'Long-Distance Comfort in Our 50-Seat Coaches' },
+        paragraphs: {
+          ar: [
+            'صُممت أتوبيسات 50 راكب في أسطول سفرنا لتحقيق أعلى درجات الراحة في السفر الطويل والمؤتمرات الكبرى، مع مقاعد واسعة قابلة للإمالة ومخازن حقائب ضخمة.',
+            'تخضع جميع الأتوبيسات لفحص فني شامل قبل كل رحلة، وتنطلق مع كابتن ذي خبرة طويلة في الرحلات السياحية وخطوط الشركات.'
+          ],
+          en: [
+            'Safarna’s 50-passenger coaches are built for long-distance comfort with wide reclining seats and massive luggage bays.',
+            'Every coach passes a comprehensive technical check prior to departure with a veteran highway captain.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل يمكن حجز أكثر من أتوبيس 50 راكب في نفس الميعاد للمؤتمرات؟', en: 'Can we book multiple 50-seat coaches simultaneously for a conference?' },
+        answer: { ar: 'نعم، نوفر أسطولاً متكاملاً لتغطية المؤتمرات والمعارض والرحلات الكبرى بعدد الأتوبيسات المطلوب وبإشراف ميداني.', en: 'Yes, we provide multi-coach fleet dispatch with on-site coordination for large conferences and events.' }
+      }
+    ]
+  },
+  {
+    id: 'art-10',
+    slug: 'factory-shift-shuttle-6-october-10th-ramadan-sadat',
+    category: 'corporate',
+    categoryLabel: { ar: 'نقل الموظفين والعمال', en: 'Factory Shuttles' },
+    title: { ar: 'تنظيم ورديات المصانع في 6 أكتوبر والعاشر من رمضان والسادات بدون تأخير', en: 'Organizing Factory Shift Shuttles in 6th of October, 10th of Ramadan & Sadat City' },
+    excerpt: { ar: 'كيف تضمن انضباط مواعيد الورديات الصباحية والمسائية والليلية لمصنعك في المناطق الصناعية المصرية عبر عقود نقل موظفين احترافية.', en: 'How to ensure zero-delay morning, evening, and night shift commutes for factories across Egypt’s industrial cities.' },
+    seoTitle: { ar: 'نقل عمال وموظفين 6 أكتوبر والعاشر من رمضان | سفرنا', en: 'Factory Worker Shuttle 6th of October & 10th of Ramadan | Safarna' },
+    seoDescription: { ar: 'خدمات نقل عمال وموظفي المصانع في 6 أكتوبر والعاشر من رمضان والسادات وبدر. باصات مكيفة والتزام دقيق بمواعيد الورديات مع سفرنا.', en: 'Reliable factory worker and staff shuttles in 6th of October, 10th of Ramadan, Sadat City, and Badr.' },
+    keywords: { ar: ['نقل عمال المصانع', 'خطوط نقل موظفين 6 أكتوبر', 'نقل موظفين العاشر من رمضان', 'أتوبيسات نقل عمال', 'شركة نقل شركات'], en: ['factory shuttle 6th of October', '10th of Ramadan staff bus', 'industrial zone transport Egypt'] },
+    image: '/images/articles/employee-shuttle-contracts-egypt.jpg',
+    imageAlt: { ar: 'خطوط نقل موظفين وعمال المصانع في المناطق الصناعية مع سفرنا', en: 'Safarna factory shift shuttle fleet serving industrial zones' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 5,
+    publishedAt: '2027-01-07T15:00:00+02:00',
+    sections: [
+      {
+        id: 'zero-delay-shifts',
+        heading: { ar: 'سر نجاح خطوط ورديات المصانع: البديل الجاهز والمتابعة', en: 'The Secret to Zero-Delay Shifts: Backup Fleet & Live Ops' },
+        paragraphs: {
+          ar: [
+            'توقف خط إنتاج بسبب تأخر أتوبيس الوردية يكلف المصانع خسائر كبيرة؛ لذلك تعتمد سفرنا على نظام تشغيل يتابع كل خط سير قبل موعده بساعة كاملة.',
+            'نوفر بديلاً فورياً في حالات الطوارئ لضمان وصول جميع المهندسين والعمال إلى بوابة المصنع قبل بدء الوردية بـ 15 دقيقة على الأقل.'
+          ],
+          en: [
+            'Production delays caused by late shift buses cost factories dearly. Safarna monitors every route an hour before pickup.',
+            'We maintain standby backup vehicles so engineers and workers arrive at the factory gate at least 15 minutes before shift start.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل تغطي سفرنا الورديات الليلية (٢٤ ساعة)؟', en: 'Does Safarna cover 24/7 night shifts?' },
+        answer: { ar: 'نعم، نعمل على مدار 24 ساعة طوال أيام الأسبوع لتغطية كافة أنظمة الورديات الثلاث في المصانع.', en: 'Yes, we operate 24/7 to cover all three industrial shift schedules.' }
+      }
+    ]
+  },
+  {
+    id: 'art-11',
+    slug: 'executive-mercedes-limousine-business-delegations-egypt',
+    category: 'vip',
+    categoryLabel: { ar: 'ليموزين رجال الأعمال', en: 'Executive VIP' },
+    title: { ar: 'حجز سيارة ليموزين مرسيدس لرجال الأعمال والوفود الدبلوماسية في مصر', en: 'Booking Executive Mercedes Limousines for Business & VIP Delegations in Egypt' },
+    excerpt: { ar: 'ارتقِ بصورة شركتك عند استقبال كبار الشخصيات والوفود من مطارات القاهرة وبرج العرب وشرم الشيخ بسيارات سيدان فاخرة وسائقين محترفين.', en: 'Elevate your corporate hospitality with luxury Mercedes sedans and VIP captains at Cairo and Borg El Arab airports.' },
+    seoTitle: { ar: 'حجز ليموزين رجال أعمال في مصر | تأجير مرسيدس بالسائق - سفرنا', en: 'Executive Business Limousine Egypt | Chauffeur Service - Safarna' },
+    seoDescription: { ar: 'خدمة ليموزين رجال الأعمال والوفود الرسمية في مصر: سيارات مرسيدس فاخرة بالسائق، استقبال مطار القاهرة وبرج العرب، وخصوصية تامة مع سفرنا.', en: 'Executive chauffeur limousine service in Egypt for business leaders and delegations by Safarna Transportation.' },
+    keywords: { ar: ['حجز ليموزين رجال أعمال', 'تأجير مرسيدس بالسائق', 'ليموزين مطار برج العرب', 'استقبال وفود VIP', 'ليموزين مطار القاهرة'], en: ['executive limousine Cairo', 'Mercedes chauffeur Egypt', 'VIP delegation transport'] },
+    image: '/images/articles/cairo-airport-vip-limousine.jpg',
+    imageAlt: { ar: 'سيارة مرسيدس ليموزين فاخرة لرجال الأعمال من سفرنا', en: 'Safarna executive Mercedes limousine for VIP business travel' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 4,
+    publishedAt: '2027-01-10T17:00:00+02:00',
+    sections: [
+      {
+        id: 'vip-protocol',
+        heading: { ar: 'بروتوكول استقبال كبار الشخصيات والوفود', en: 'VIP & Delegation Reception Protocol' },
+        paragraphs: {
+          ar: [
+            'الانطباع الأول للضيوف الأجانب والمديرين التنفيذيين يبدأ من لحظة خروجهم من صالة الوصول؛ لذلك تقدم سفرنا خدمة استقبال رسمية بالاسم وسيارات موديل العام.',
+            'تتميز سيارات اللاموزين لدينا بمقاعد جلد فاخرة، عزل صوت ممتاز للمكالمات والاجتماعات أثناء الطريق، وشواحن سريعة وواي فاي.'
+          ],
+          en: [
+            'First impressions for visiting executives begin at the arrivals gate. Safarna offers meet-and-greet service with latest-model luxury sedans.',
+            'Features include leather interiors, cabin quietness for calls, fast chargers, and Wi-Fi.'
+          ]
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل يمكن حجز سيارة اللاموزين بالساعة أو باليوم الكامل للاجتماعات؟', en: 'Can executive limousines be booked hourly or for full-day meetings?' },
+        answer: { ar: 'نعم، نوفر نظام التوصيل للرحلة الواحدة أو نظام الإيجار اليومي لمتابعة جدول الاجتماعات والتنقلات بالكامل.', en: 'Yes, both single-transfer and full-day chauffeur packages are available.' }
+      }
+    ]
+  },
+  {
+    id: 'art-12',
+    slug: 'how-to-book-trip-or-employee-shuttle-online-safarna',
+    category: 'corporate',
+    categoryLabel: { ar: 'دليل الحجز السريع', en: 'Booking Guide' },
+    title: { ar: 'كيف تحجز رحلتك أو خط نقل الموظفين أونلاين مع سفرنا في ٣ خطوات فقط؟', en: 'How to Book Your Trip or Employee Shuttle Online with Safarna in 3 Steps' },
+    excerpt: { ar: 'شرح مبسط لاستخدام منصة الحجز الفوري من سفرنا لاختيار المركبة والمحافظة والميعاد وتأكيد رحلتك خلال دقائق عبر البريد الإلكتروني أو الواتساب.', en: 'A quick walkthrough of Safarna’s online booking wizard to select your vehicle, governorates, and schedule in minutes.' },
+    seoTitle: { ar: 'حجز رحلات أونلاين مع سفرنا | حجز نقل موظفين وسياحة في مصر', en: 'Online Trip & Shuttle Booking | Safarna Transportation Egypt' },
+    seoDescription: { ar: 'احجز رحلتك أو خط نقل الموظفين أونلاين مع شركة سفرنا للنقل السياحي في ٣ خطوات سهلة: اختر الفئة والمحافظة والميعاد واستلم التأكيد فوراً.', en: 'Book your private trip or corporate employee shuttle online with Safarna in 3 simple steps.' },
+    keywords: { ar: ['حجز رحلات أونلاين', 'حجز أتوبيس سفرنا', 'شركة سفرنا للنقل السياحي', 'رقم حجز سفرنا', 'حجز مواصلات بين المحافظات'], en: ['Safarna online booking', 'book shuttle Egypt', 'Safarna Transportation contact'] },
+    image: '/images/fleet/coaster.jpg',
+    imageAlt: { ar: 'احجز رحلتك أو خط نقل الموظفين أونلاين مع شركة سفرنا', en: 'Book your trip or corporate shuttle online with Safarna Transportation' },
+    author: { ar: 'فريق التحرير – سفرنا للنقل السياحي', en: 'Editorial Team – Safarna Transportation' },
+    readingTimeMinutes: 4,
+    publishedAt: '2027-01-12T17:00:00+02:00',
+    sections: [
+      {
+        id: 'three-steps',
+        heading: { ar: '٣ خطوات سريعة لتأكيد حجزك مع سفرنا', en: '3 Fast Steps to Confirm Your Booking' },
+        paragraphs: {
+          ar: [
+            'صممنا نموذج الحجز في موقع سفرنا ليكون سهلاً وسريعاً سواء كنت تحجز تعاقد نقل موظفين لشركتك أو رحلة خاصة لعائلتك:',
+            '١. اختر نوع الخدمة (نقل موظفين أو رحلة سياحية) وفئة المركبة المناسبة (ملاكي لاموزين، هاي إيس، كوستر، أو أتوبيس 50 راكب).'
+          ],
+          en: [
+            'We designed Safarna’s booking form to be fast and effortless for both corporate shuttles and private trips:',
+            '1. Select service type (Employee Shuttle or Tourist Trip) and vehicle class (Limousine, HiAce, Coaster, or 50-seat Coach).'
+          ]
+        },
+        bullets: {
+          ar: [
+            '٢. حدد محافظة الانطلاق ومحافظة الوصول من بين 27 محافظة وتاريخ وميعاد التحرك.',
+            '٣. أدخل بيانات التواصل واضغط إرسال ليصل طلبك فوراً لإدارة التشغيل وتصلك رسالة التأكيد.'
+          ],
+          en: [
+            '2. Choose departure and destination governorates, date, and pickup time.',
+            '3. Enter your contact details and submit for immediate confirmation by our operations team.'
+          ]
+        },
+        tip: {
+          ar: 'يمكنك أيضاً التواصل المباشر عبر زر الواتساب العائم على الرقم 01212403884 على مدار ٢٤ ساعة.',
+          en: 'You can also reach us 24/7 via the floating WhatsApp button at +201212403884.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        question: { ar: 'هل يظهر رقم مرجعي بعد إرسال نموذج الحجز؟', en: 'Do I receive a booking reference number after submitting?' },
+        answer: { ar: 'نعم، يظهر لك رقم مرجعي فوري فور الإرسال ويتواصل معك فريق الحجوزات خلال دقائق لتأكيد التفاصيل.', en: 'Yes, an instant reference ID is generated and our team contacts you within minutes.' }
+      }
+    ]
   }
 ]

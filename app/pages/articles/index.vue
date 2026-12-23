@@ -15,6 +15,12 @@ const { data } = await useFetch<{ articles: ApiArticle[]; totalPublished: number
 
 const selectedCategory = ref<'all' | 'corporate' | 'vip' | 'fleet'>('all')
 const searchQuery = ref('')
+const currentPage = ref(1)
+const pageSize = 6
+
+watch([selectedCategory, searchQuery], () => {
+  currentPage.value = 1
+})
 
 const articles = computed(() => data.value?.articles || [])
 
@@ -33,8 +39,25 @@ const filteredArticles = computed(() => {
   })
 })
 
-const featuredArticle = computed(() => filteredArticles.value[0] || null)
-const remainingArticles = computed(() => filteredArticles.value.slice(1))
+const totalPages = computed(() => Math.max(1, Math.ceil(filteredArticles.value.length / pageSize)))
+
+const paginatedArticles = computed(() => {
+  const start = (currentPage.value - 1) * pageSize
+  return filteredArticles.value.slice(start, start + pageSize)
+})
+
+const featuredArticle = computed(() => (currentPage.value === 1 ? paginatedArticles.value[0] || null : null))
+const remainingArticles = computed(() =>
+  currentPage.value === 1 ? paginatedArticles.value.slice(1) : paginatedArticles.value
+)
+
+const goToPage = (page: number) => {
+  if (page < 1 || page > totalPages.value) return
+  currentPage.value = page
+  if (import.meta.client) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
 
 const categories = computed(() => [
   { id: 'all' as const, label: locale.value === 'ar' ? 'جميع المقالات' : 'All Articles' },
@@ -301,6 +324,49 @@ useHead({
               </div>
             </NuxtLink>
           </article>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div
+          v-if="totalPages > 1"
+          class="mt-12 flex flex-wrap items-center justify-center gap-2"
+        >
+          <button
+            type="button"
+            :disabled="currentPage === 1"
+            class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-navy-900 transition hover:border-gold-500 disabled:opacity-40 dark:border-slate-800 dark:bg-navy-900 dark:text-slate-200"
+            @click="goToPage(currentPage - 1)"
+          >
+            <ArrowRight v-if="locale === 'ar'" class="h-4 w-4" />
+            <ArrowLeft v-else class="h-4 w-4" />
+            <span>{{ locale === 'ar' ? 'السابق' : 'Prev' }}</span>
+          </button>
+
+          <button
+            v-for="p in totalPages"
+            :key="p"
+            type="button"
+            :class="[
+              'h-10 min-w-[40px] rounded-xl px-3 text-xs font-extrabold transition',
+              currentPage === p
+                ? 'gold-btn'
+                : 'border border-slate-200 bg-white text-navy-900 hover:border-gold-500 dark:border-slate-800 dark:bg-navy-900 dark:text-slate-200'
+            ]"
+            @click="goToPage(p)"
+          >
+            {{ p }}
+          </button>
+
+          <button
+            type="button"
+            :disabled="currentPage === totalPages"
+            class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-navy-900 transition hover:border-gold-500 disabled:opacity-40 dark:border-slate-800 dark:bg-navy-900 dark:text-slate-200"
+            @click="goToPage(currentPage + 1)"
+          >
+            <span>{{ locale === 'ar' ? 'التالي' : 'Next' }}</span>
+            <ArrowLeft v-if="locale === 'ar'" class="h-4 w-4" />
+            <ArrowRight v-else class="h-4 w-4" />
+          </button>
         </div>
       </section>
     </main>
