@@ -16,6 +16,7 @@ const handleSelectVehicle = (id: VehicleId) => {
       <BookingSection :selected-vehicle="selectedVehicle" />
       <ServicesAndRoutesSection />
       <PartnersSection />
+      <TestimonialsSection />
       <ArticlesPreviewSection />
     </main>
     <Footer />
